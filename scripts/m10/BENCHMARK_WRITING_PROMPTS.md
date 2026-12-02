@@ -1,6 +1,6 @@
 # M10 benchmark writing prompts
 
-**Draft v0.1 for supervisor review.** Use the [collection setup](BENCHMARK_COLLECTION.md) to assign forms and record responses.
+**Draft v0.2 for optional future writer collection.** Use the [collection setup](BENCHMARK_COLLECTION.md) to assign forms and record responses.
 
 ## ভূমিকা
 

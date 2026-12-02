@@ -1,10 +1,10 @@
 # M10 benchmark collection setup
 
-**Draft v0.1 for supervisor review.** The [comparison protocol](INFORMAL_COMPARISON_PROTOCOL.md) describes the experiment. The [Bangla prompts](BENCHMARK_WRITING_PROMPTS.md) supply the exact participant copy and stable prompt IDs. A draft form with dummy responses can be checked before recruitment.
+**Draft v0.2 for optional future writer collection.** The [comparison protocol](INFORMAL_COMPARISON_PROTOCOL.md) describes the experiment. The [Bangla prompts](BENCHMARK_WRITING_PROMPTS.md) supply the exact participant copy and stable prompt IDs. A draft form with dummy responses can be checked before recruitment.
 
 ## Consent and setup
 
-Agree with the supervisor on the collection tool and storage location, who can access responses, retention and withdrawal dates, participant eligibility, and permitted use before publishing. The following participant notice is draft copy. Fill in each bracketed item using the approved details.
+If recruiting writers, the project owner should first check the intended venue’s human-participant requirements and document the collection tool, storage, access, retention and withdrawal dates, eligibility, and permitted uses. The public-data comparison can proceed independently of this form. The following participant notice is draft copy. Fill in each bracketed item using the approved details.
 
 > এই কাজে অংশ নেওয়া সম্পূর্ণ ঐচ্ছিক। আপনার লেখা বাংলা মেসেজগুলো বর্ণমালা কিবোর্ডের শব্দ-পরামর্শ পরীক্ষায় ব্যবহার করা হবে। গবেষণার প্রতিবেদনে আমরা সম্মিলিত ফলাফল তুলে ধরব। আপনার লেখা মেসেজ প্রকাশের জন্য আলাদা অনুমতি নেওয়া হবে। [কারা উত্তর দেখতে পারবেন] উত্তরগুলো দেখতে পারবেন এবং [সংরক্ষণের সময়সীমা] পর্যন্ত সেগুলো সংরক্ষণ করা হবে। জমা দেওয়ার আগে যেকোনো সময় থামতে পারেন। জমা দেওয়ার পর [শেষ তারিখ] পর্যন্ত [যোগাযোগের মাধ্যম]-এ আপনার দেওয়া writer code জানিয়ে উত্তর সরানোর অনুরোধ করতে পারেন।
 

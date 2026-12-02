@@ -42,7 +42,7 @@ The largest gain was on command text, with 86 additional hits over news-only Ken
 
 The [informal Bangla comparison protocol](INFORMAL_COMPARISON_PROTOCOL.md) records the proposed independent benchmark, controls, and evidence to capture for the next experiment.
 
-The benchmark preparation checkpoint adds [Bangla writing prompts](BENCHMARK_WRITING_PROMPTS.md) and the [draft collection setup and private export format](BENCHMARK_COLLECTION.md). These are draft materials for review before collection.
+The benchmark preparation checkpoint adds [Bangla writing prompts](BENCHMARK_WRITING_PROMPTS.md) and the [draft collection setup and private export format](BENCHMARK_COLLECTION.md). These are draft materials for optional future writer collection. BornoMala is proceeding as independent research. The next comparison can use a separate public evaluation dataset and should report its limitations as a proxy for everyday typing.
 
 ## What remains for the paper
 
