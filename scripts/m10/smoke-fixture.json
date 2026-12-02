@@ -1,0 +1,21 @@
+{
+  "version": "m10-colab-smoke-v1",
+  "provenance": "Original short examples authored for the BornoMala environment smoke test. No external source.",
+  "train": [
+    "আমি আজ বাসায় যাব",
+    "তুমি আজ কোথায় যাবে",
+    "সে কাল বাসায় যাবে",
+    "আমি আজ meeting এ যাব",
+    "তুমি file জমা দেবে",
+    "সে আজ file পাঠাবে",
+    "আমি কাল file পাঠাব",
+    "আজ meeting কখন শুরু হবে"
+  ],
+  "test": [
+    "আমি আজ স্কুলে যাব",
+    "আজ file জমা হবে",
+    "তুমি কাল meeting এ যাবে",
+    "সে আজ বাসায় ফিরবে",
+    "আমি আজ নতুন file পাঠাব"
+  ]
+}
