@@ -44,6 +44,8 @@ The [informal Bangla comparison protocol](INFORMAL_COMPARISON_PROTOCOL.md) recor
 
 The benchmark preparation checkpoint adds [Bangla writing prompts](BENCHMARK_WRITING_PROMPTS.md) and the [draft collection setup and private export format](BENCHMARK_COLLECTION.md). These are draft materials for optional future writer collection. BornoMala is proceeding as independent research. The next comparison can use a separate public evaluation dataset and should report its limitations as a proxy for everyday typing.
 
+The [public dialogue benchmark protocol](DIALOGUE_BENCHMARK.md) selects a pinned Bengali dialogue proxy for the next independent research comparison. Colab verification of its manifest is pending. Natural typing remains a separate evaluation question.
+
 ## What remains for the paper
 
 | Evidence | Present status |
