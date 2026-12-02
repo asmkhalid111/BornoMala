@@ -1,12 +1,16 @@
 # M10 public dialogue evaluation proxy
 
-**Status:** Benchmark selected and preparation implemented. The full-source Colab manifest must be verified before scoring models.
+**Status:** Benchmark frozen from the completed hosted Colab run. The [archived aggregate manifest](evidence/dialogue-benchmark-manifest.json) records the evaluation set fingerprint.
 
 ## Dataset
 
 Use only the published test split of [BUET CSE NLP's DailyDialogue Bengali release](https://huggingface.co/datasets/csebuetnlp/dailydialogue_bn) at revision `27ea717c9e5ff2b930890415817698a93bd82ea8`. Cite Bhattacharjee et al., [BanglaNLG and BanglaT5](https://aclanthology.org/2023.findings-eacl.54/) (2023), and the underlying DailyDialog work as credited by the authors. The release is marked CC BY-NC-SA 4.0. This experiment uses it for non-commercial research evaluation. Keep dialogue text outside Git and publish aggregate outputs. Corpus permissions for other uses are separate from this evaluation.
 
 The release contains dialogue translated from English into Bengali. It is independent of the corpora deliberately selected for KenLM training, subject to the overlap checks. It serves as a conversational proxy. It cannot establish accuracy on natively written informal Bangla, natural Bangla–English switching, or keystroke savings. The prior authored probes and news test remain diagnostics. The participant materials remain available if a later study needs recordings of native typing.
+
+## Recorded Colab result
+
+The owner-reported hosted Colab run retained **6,817 unique turns from 993 dialogues**, representing **61,367 next-word targets**. The audit found four exact overlaps with eligible BanglaTLit training rows. Exclude all frozen turns from both training pools before sampling, and record the resulting counts. The frozen-set SHA-256 is `fddb01bc55b663b018a4d2a7a2f42c57692942d08537ab43e9fd591f401af886`.
 
 ## Freeze rules
 

@@ -44,7 +44,7 @@ The [informal Bangla comparison protocol](INFORMAL_COMPARISON_PROTOCOL.md) recor
 
 The benchmark preparation checkpoint adds [Bangla writing prompts](BENCHMARK_WRITING_PROMPTS.md) and the [draft collection setup and private export format](BENCHMARK_COLLECTION.md). These are draft materials for optional future writer collection. BornoMala is proceeding as independent research. The next comparison can use a separate public evaluation dataset and should report its limitations as a proxy for everyday typing.
 
-The [public dialogue benchmark protocol](DIALOGUE_BENCHMARK.md) selects a pinned Bengali dialogue proxy for the next independent research comparison. Colab verification of its manifest is pending. Natural typing remains a separate evaluation question.
+The [public dialogue benchmark protocol](DIALOGUE_BENCHMARK.md) defines the next research comparison. The hosted run at [`73fd2af`](https://colab.research.google.com/github/asmkhalid111/BornoMala/blob/73fd2afb10440c6e7c955924caffcfc513544439/scripts/m10/colab_dialogue_benchmark.ipynb) produced the [archived freeze manifest](evidence/dialogue-benchmark-manifest.json). The owner-reported hosted Colab run retained **6,817 unique turns from 993 dialogues**, representing **61,367 next-word targets**. The audit found four exact overlaps with eligible BanglaTLit training rows. Exclude all frozen turns from both training pools before sampling, and record the resulting counts. The frozen-set SHA-256 is `fddb01bc55b663b018a4d2a7a2f42c57692942d08537ab43e9fd591f401af886`. Natural typing remains a separate evaluation question.
 
 ## What remains for the paper
 
@@ -66,3 +66,4 @@ Record each future run's research question, pinned revision, dataset version and
 | [corpus-audit.json](evidence/corpus-audit.json) | `1f1eb4d97b6c89fbec3cab4b5ae34d626bfde2b04d74374188e2446794c6dcfc` |
 | [m10-smoke-metrics.json](evidence/m10-smoke-metrics.json) | `0f0d135d58879641bd6f534927d9fa08bff1e4bff0fbbf3c01d07b54abf37a3f` |
 | [pilot-metrics.json](evidence/pilot-metrics.json) | `4ee1ba1cbbcd9792f499781396699719b58bccbfac41e78686617d0e5a133c67` |
+| [dialogue-benchmark-manifest.json](evidence/dialogue-benchmark-manifest.json) | `39a99f92eb83472553341e1fdcc83f7cd6c61834b1340e2c50a4247386fdc381` |

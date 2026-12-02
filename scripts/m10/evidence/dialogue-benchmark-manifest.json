@@ -1,0 +1,20 @@
+{
+  "archive_sha256": "15240a30ff33169da50ceaf46d096dcb15df0f68c44d23691c92a69746feb55a",
+  "banglatlit_train_sha256": "b0c8b7bff33b6cb5edb20902b933a6d8a980173370cf2ac05b283ad3ae8f23da",
+  "dataset_revision": "27ea717c9e5ff2b930890415817698a93bd82ea8",
+  "dialogues_retained": 993,
+  "exact_overlap_banglatlit_train": 4,
+  "filter_counts": {
+    "contact_like_turns_excluded": 13,
+    "dialogues_in_source": 1000,
+    "duplicate_normalized_turns_excluded": 175,
+    "latin_script_turns_excluded": 2,
+    "short_long_or_non_bengali_turns_excluded": 733,
+    "source_turns": 7740
+  },
+  "frozen_turns_sha256": "fddb01bc55b663b018a4d2a7a2f42c57692942d08537ab43e9fd591f401af886",
+  "git_commit": "73fd2afb10440c6e7c955924caffcfc513544439",
+  "next_word_targets": 61367,
+  "protocol": "m10-dialogue-proxy-v1",
+  "turns_retained": 6817
+}
