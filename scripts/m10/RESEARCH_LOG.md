@@ -50,7 +50,7 @@ The [two-model dialogue comparison](DIALOGUE_COMPARISON.md) completed at `1817ae
 
 The [naturally written text evaluation](NATURAL_TEXT_EVALUATION.md) screened the pinned MixSarc release at `395f2ba`. Of 9,087 rows, 15 failed the contact-pattern screen and the remaining 9,072 failed the combined token-length or Bengali-letter check. Zero rows qualified. The [aggregate audit](evidence/mixsarc-audit.json) is archived. No model was scored.
 
-The [EComReviews-BD audit protocol](ECOMREVIEWS_AUDIT.md) pins the original customer-review workbook and defines separate length, script, duplicate, and overlap checks. The hosted audit is pending.
+The [EComReviews-BD audit](ECOMREVIEWS_AUDIT.md) completed in Colab at `aad6bb9`. The reported workbook checksum matches the release, and the audit retained 5,762 Bengali-only reviews (57,217 targets) and 1,673 mixed-script reviews (20,637 targets). One eligible BanglaTLit overlap was excluded. The [aggregate JSON](evidence/ecomreviews-audit.json) records the fingerprints. Manual review is pending for English-language claims about the mixed-script group.
 
 ## What remains for the paper
 
@@ -76,3 +76,4 @@ Record each future run's research question, pinned revision, dataset version and
 | [dialogue-comparison-metrics.json](evidence/dialogue-comparison-metrics.json) | `295c8e24441a2f8eb8a3c46e77c98abefb8fbe87f8912cb3ae5138a52388b598` |
 | [dialogue-paired-counts.json.gz](evidence/dialogue-paired-counts.json.gz) | `a9e8da541ba29e2a66dcfb8a99203b793f11db3e761b587a9d145823f5edf01d` |
 | [mixsarc-audit.json](evidence/mixsarc-audit.json) | `c094ff06fd18045d298983dff67adb96dc8538a67619dbbda08ae00ceab31e47` |
+| [ecomreviews-audit.json](evidence/ecomreviews-audit.json) | `cedeb4620e3311346aa83ae5d0b42c44752c2ec77fc346e78ebee18fd7604f7a` |

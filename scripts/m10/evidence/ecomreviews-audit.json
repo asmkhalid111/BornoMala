@@ -1,0 +1,64 @@
+{
+  "banglatlit_train_sha256": "b0c8b7bff33b6cb5edb20902b933a6d8a980173370cf2ac05b283ad3ae8f23da",
+  "candidate_groups": {
+    "bengali_and_latin": {
+      "exact_overlap_banglatlit": 0,
+      "exact_overlap_either": 0,
+      "exact_overlap_leipzig_sample": 0,
+      "next_word_targets": 20637,
+      "retained": 1673,
+      "retained_sha256": "f53c74ed54b50e531e4b43b942c2af0efaaae5205dfd99278f80a87170f82818",
+      "retained_with_latin_word_at_least_two_letters": 1637,
+      "unique_before_training_overlap": 1673
+    },
+    "bengali_only": {
+      "exact_overlap_banglatlit": 1,
+      "exact_overlap_either": 1,
+      "exact_overlap_leipzig_sample": 0,
+      "next_word_targets": 57217,
+      "retained": 5762,
+      "retained_sha256": "9a8223fac9fc774737b3f43de76387814c90d9955cc3f269db55ea02156b9150",
+      "unique_before_training_overlap": 5763
+    }
+  },
+  "filter_counts": {
+    "blank_or_nontext_excluded": 1,
+    "contact_like_excluded": 25,
+    "duplicate_normalized_rows_excluded": 168,
+    "length_excluded": 1379,
+    "no_bengali_letters_excluded": 11676,
+    "source_rows": 20685
+  },
+  "git_commit": "aad6bb94a7da9cb63b53f3a45f84bb9ce1057df6",
+  "leipzig_sample_sha256": "b263795ed8ae8bfbf6abed5509eab496b867b35bc9bd6f15b8c7194cb5821c29",
+  "source_script_counts": {
+    "bengali_and_latin": 2255,
+    "bengali_only": 6744,
+    "latin_only": 11645,
+    "neither": 40
+  },
+  "workbook_publisher_md5": "28da92242b495ffd10a9f3137d1c0cca",
+  "workbook_sha256": "bee3aaf96580cdc5508d306fc99619ddbad96b9438d7dc051c3571bfa04988f0",
+  "worksheets_with_review_column": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "zenodo_record": "22733565"
+}
