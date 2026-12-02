@@ -54,6 +54,10 @@ The [EComReviews-BD audit](ECOMREVIEWS_AUDIT.md) completed in Colab at `aad6bb9`
 
 The [customer-review comparison](REVIEW_COMPARISON.md) completed at `bc1e878`. Both model fingerprints and the frozen review fingerprint matched. Informal training raised top-three hit rate from **5.76% to 9.50%** on naturally written Bengali-script customer reviews (+3.73 percentage points, paired 95% interval +3.55 to +3.93). The totals and interval were recomputed from the 5,762 exported review records. See the [metrics](evidence/review-comparison-metrics.json) and [compressed paired counts](evidence/review-paired-counts.json.gz).
 
+## Windows typing trial
+
+The [Windows typing protocol](WINDOWS_TYPING_TRIAL.md) records the first implementation checkpoint, model fingerprint, control and treatment, and provisional engineering thresholds. Start in the Tauri sandbox with a small original fixture, then progress to the verified research model when the resource review permits. The protocol is drafted. Windows implementation, native TSF validation, and measured outcomes are pending.
+
 ## What remains for the paper
 
 | Evidence | Present status |
