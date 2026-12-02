@@ -50,6 +50,8 @@ The [two-model dialogue comparison](DIALOGUE_COMPARISON.md) completed at `1817ae
 
 The [naturally written text evaluation](NATURAL_TEXT_EVALUATION.md) screened the pinned MixSarc release at `395f2ba`. Of 9,087 rows, 15 failed the contact-pattern screen and the remaining 9,072 failed the combined token-length or Bengali-letter check. Zero rows qualified. The [aggregate audit](evidence/mixsarc-audit.json) is archived. No model was scored.
 
+The [EComReviews-BD audit protocol](ECOMREVIEWS_AUDIT.md) pins the original customer-review workbook and defines separate length, script, duplicate, and overlap checks. The hosted audit is pending.
+
 ## What remains for the paper
 
 | Evidence | Present status |
