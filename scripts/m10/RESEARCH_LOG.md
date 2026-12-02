@@ -52,6 +52,8 @@ The [naturally written text evaluation](NATURAL_TEXT_EVALUATION.md) screened the
 
 The [EComReviews-BD audit](ECOMREVIEWS_AUDIT.md) completed in Colab at `aad6bb9`. The reported workbook checksum matches the release, and the audit retained 5,762 Bengali-only reviews (57,217 targets) and 1,673 mixed-script reviews (20,637 targets). One eligible BanglaTLit overlap was excluded. The [aggregate JSON](evidence/ecomreviews-audit.json) records the fingerprints. Manual review is pending for English-language claims about the mixed-script group.
 
+The [customer-review comparison protocol](REVIEW_COMPARISON.md) fixes the original model fingerprints, the audited Bengali-script test set, and the review-level paired analysis. Its hosted run is pending.
+
 ## What remains for the paper
 
 | Evidence | Present status |

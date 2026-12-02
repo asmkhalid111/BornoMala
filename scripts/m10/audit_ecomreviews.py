@@ -54,7 +54,7 @@ def script_group(text):
     return "latin_only" if latin else "neither"
 
 
-def summarize(reviews, informal, news):
+def review_candidates(reviews):
     counted = Counter()
     scripts = dict.fromkeys(GROUPS, 0)
     candidates = {"bengali_only": set(), "bengali_and_latin": set()}
@@ -79,12 +79,21 @@ def summarize(reviews, informal, news):
             counted["duplicate_normalized_rows_excluded"] += 1
         candidates[group].add(text)
 
+    return counted, scripts, candidates
+
+
+def review_fingerprint(rows):
+    fingerprint = sha256()
+    for row in sorted(rows):
+        fingerprint.update((row + "\n").encode("utf-8"))
+    return fingerprint.hexdigest()
+
+
+def summarize(reviews, informal, news):
+    counted, scripts, candidates = review_candidates(reviews)
     result = {}
     for group, rows in candidates.items():
         retained = rows - informal - news
-        fingerprint = sha256()
-        for row in sorted(retained):
-            fingerprint.update((row + "\n").encode("utf-8"))
         result[group] = {
             "unique_before_training_overlap": len(rows),
             "exact_overlap_banglatlit": len(rows & informal),
@@ -92,13 +101,21 @@ def summarize(reviews, informal, news):
             "exact_overlap_either": len(rows) - len(retained),
             "retained": len(retained),
             "next_word_targets": sum(len(row.split()) - 1 for row in retained),
-            "retained_sha256": fingerprint.hexdigest(),
+            "retained_sha256": review_fingerprint(retained),
         }
     result["bengali_and_latin"]["retained_with_latin_word_at_least_two_letters"] = sum(
         any(LATIN_WORD.fullmatch(word) for word in row.split())
         for row in candidates["bengali_and_latin"] - informal - news
     )
     return {"filter_counts": dict(counted), "source_script_counts": scripts, "candidate_groups": result}
+
+
+def verify_workbook(path):
+    with path.open("rb") as stream:
+        workbook_md5 = file_digest(stream, lambda: md5(usedforsecurity=False)).hexdigest()
+    if workbook_md5 != WORKBOOK_MD5:
+        raise ValueError("Workbook differs from the checksum published by Zenodo.")
+    return workbook_md5
 
 
 def main():
@@ -109,10 +126,7 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch(r"[0-9a-f]{40}", args.revision):
         parser.error("Use the full BornoMala commit SHA.")
-    with args.workbook.open("rb") as stream:
-        workbook_md5 = file_digest(stream, lambda: md5(usedforsecurity=False)).hexdigest()
-    if workbook_md5 != WORKBOOK_MD5:
-        raise ValueError("Workbook differs from the checksum published by Zenodo.")
+    workbook_md5 = verify_workbook(args.workbook)
     if digest(args.banglatlit) != TRAIN_SHA256:
         raise ValueError("BanglaTLit training file checksum mismatch.")
     _, informal = inspect(args.banglatlit)

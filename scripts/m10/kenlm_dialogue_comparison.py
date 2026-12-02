@@ -142,7 +142,7 @@ def summarize(groups):
     return report
 
 
-def bootstrap(groups):
+def bootstrap(groups, unit="dialogue"):
     units = [(c["targets"], c["news_plus_informal_hits"] - c["news_only_hits"])
              for _, c in sorted(groups.items())]
     random = Random(BOOTSTRAP_SEED)
@@ -154,7 +154,7 @@ def bootstrap(groups):
             hits += change
         differences.append(100 * hits / targets)
     differences.sort()
-    return {"unit": "dialogue", "draws": BOOTSTRAP_DRAWS, "seed": BOOTSTRAP_SEED,
+    return {"unit": unit, "draws": BOOTSTRAP_DRAWS, "seed": BOOTSTRAP_SEED,
             "percentile_95_pp": [differences[int(0.025 * BOOTSTRAP_DRAWS)],
                                   differences[int(0.975 * BOOTSTRAP_DRAWS) - 1]]}
 
@@ -179,8 +179,7 @@ def train_model(lmplz, rows, work, name):
     }
 
 
-def run(args):
-    started = perf_counter()
+def prepare_comparison(args):
     manifest = json.loads(FROZEN_MANIFEST.read_bytes())
     records, _ = prepare_dialogues(args.dialogue_archive)
     frozen_path = args.work / "frozen-dialogues.jsonl"
@@ -212,6 +211,9 @@ def run(args):
     frozen = {row["text"] for row in records}
     reserved = frozen | set(news_diag) | set().union(*probes.values()) | original_benchmark
     mixes, common, informal_rows = training_rows(news_train, informal, reserved)
+    for name, rows in mixes.items():
+        if set(rows) & reserved:
+            raise ValueError(f"Training data overlaps a reserved set: {name}.")
     report = {
         "git_commit": args.revision, "kenlm_revision": KENLM_REVISION,
         "kenlm_training_arguments": TRAIN_OPTIONS, "benchmark_sha256": digest(frozen_path),
@@ -224,11 +226,16 @@ def run(args):
                     "cpu_count": os.cpu_count(), **args.environment},
         "training": {},
     }
+    return records, news_diag, probes, mixes, report
+
+
+def run(args):
+    started = perf_counter()
+    records, news_diag, probes, mixes, report = prepare_comparison(args)
+    manifest = json.loads(FROZEN_MANIFEST.read_bytes())
     models = {}
     for name, rows in mixes.items():
         print(f"Training {name} on {word_count(rows):,} tokens.", flush=True)
-        if set(rows) & reserved:
-            raise ValueError(f"Training data overlaps a reserved set: {name}.")
         models[name], report["training"][name] = train_model(args.lmplz, rows, args.work, name)
     print("Scoring the frozen dialogue set and diagnostic examples.", flush=True)
     groups = score(records, models)
