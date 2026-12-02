@@ -56,7 +56,11 @@ The [customer-review comparison](REVIEW_COMPARISON.md) completed at `bc1e878`. B
 
 ## Windows typing trial
 
-The [Windows typing protocol](WINDOWS_TYPING_TRIAL.md) records the first implementation checkpoint, model fingerprint, control and treatment, and provisional engineering thresholds. Start in the Tauri sandbox with a small original fixture, then progress to the verified research model when the resource review permits. The protocol is drafted. Windows implementation, native TSF validation, and measured outcomes are pending.
+The [Windows typing protocol](WINDOWS_TYPING_TRIAL.md) records the implementation checkpoints, model fingerprint, control and treatment, and provisional engineering thresholds.
+
+The first predictor checkpoint exports top-three rankings from the Python evaluator into an offline Rust lookup. The original Bangla test fixture matched the evaluator's exact ordering across 91 contexts under Python 3.14.10. Three targeted Rust tests passed on Windows with Rust 1.100.0 (GNU) and GCC 16.2.0, covering ordered predictions, shorter-context backoff, unknown words, and model validation. The [checkpoint commands](WINDOWS_TYPING_TRIAL.md#predictor-fixture-checkpoint) reproduce these checks. Interactive sandbox wiring, research-model verification, native TSF validation, and measured typing outcomes are pending.
+
+The Windows core release suite passed all 268 tests when run serially with `cargo +1.100.0-x86_64-pc-windows-gnu test --locked -p bornomala-core --release -- --test-threads=1`. The first parallel release run exceeded two existing dictionary timing gates. Both passed in the serial run. These regressions exercise the core and its existing dictionary benchmarks. The Windows predictor's end-to-end latency still needs measurement in the sandbox.
 
 ## What remains for the paper
 

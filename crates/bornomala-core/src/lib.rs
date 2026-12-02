@@ -11,6 +11,7 @@ pub mod layout;
 pub mod ffi;
 pub mod config;
 pub mod dictionary;
+pub mod prediction;
 
 pub use config::{
     BornoConfig, CandidateOrientation, ConfigError, ConfigValidationError, ModeToggleKey,

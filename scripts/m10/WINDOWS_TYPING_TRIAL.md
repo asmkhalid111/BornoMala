@@ -1,6 +1,6 @@
 # M10 Windows typing trial
 
-Recorded 2026-12-02 (Asia/Dhaka). **Status: protocol drafted.** Windows predictor, timing, and typing outcomes are pending.
+Recorded 2026-12-02 (Asia/Dhaka). **Status: predictor fixture checkpoint implemented.** Sandbox integration, timing, and typing outcomes are pending.
 
 ## Research question
 
@@ -15,6 +15,24 @@ Start in the **Windows Tauri sandbox** as an opt-in, offline experiment. The san
 - Load and score off the input path. Guard against late results by checking that the request still applies to the current context before display and before insertion. Missing, malformed, or disabled resources leave ordinary typing available.
 - Begin with a small original ARPA fixture. Verify top-three ordering, backoff, and ties against the existing Python evaluator on fixed contexts. Then reproduce the study model in Colab using the archived [training recipe](DIALOGUE_COMPARISON.md) and compare the SHA-256 before local use. The `news_plus_informal` ARPA fingerprint is `48d5fa7bc73f1ad7dabda604abee4a90a461808f79954f9b54026d16b5a78824`, recorded in the [archived metrics](evidence/review-comparison-metrics.json). Record the model's training-text hash, artifact hash, byte size, and source commit. Review the training corpus terms before using the trained artifact outside the research environment or distributing it. Keep training text and model files out of the public evidence set while rights are unresolved.
 - Test opt-in behavior, stale results, cursor edits, selection and dismissal, unavailable resources, and parity with the existing phonetic, fixed-layout, and dictionary flows. Time matched synthetic replays before running a live sandbox trial. Plan native Windows Text Services Framework (TSF) validation separately after the sandbox passes. A sandbox result covers that application only.
+
+## Predictor fixture checkpoint
+
+The [exporter](export_windows_predictor.py) reuses the Colab evaluator's ranking and exports the best three words for each observed context. The [Rust loader](../../crates/bornomala-core/src/prediction.rs) uses the last two committed words and falls back to a shorter context when needed. Ranking happens during export, so typing needs at most three context table lookups. The original fixture tests the format and lookup using authored Bangla text.
+
+From the repository root, run the ordered fixture comparison and the Rust lookup tests.
+
+~~~powershell
+python scripts/m10/test_export_windows_predictor.py
+cargo test --locked -p bornomala-core --test prediction_tests
+~~~
+
+To reproduce the exported fixture:
+
+~~~powershell
+$fixture = 'crates/bornomala-core/tests/fixtures/next-word-fixture'
+python scripts/m10/export_windows_predictor.py --arpa "$fixture.arpa" --training-text "$fixture.txt" --output "$fixture.json"
+~~~
 
 ## Typing pilot
 
