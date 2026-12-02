@@ -68,6 +68,27 @@ The standalone desktop Rust test executable compiled but exited with Windows loa
 
 The sandbox follow-up clarifies the candidate badges and adds **Clear output**. A Windows WebView2 run verified prediction after Space, Enter, numbered and clicked candidates, and the Font Shaping panel's sample insertion. It verified continued prediction after accepting a next word, the completion and correction labels, clearing during active composition, and regular Enter with prediction off. The frontend build and three session tests passed. This checkpoint still uses the bundled test fixture.
 
+## M10 checkpoint and resumption
+
+Recorded 2026-12-02 (Asia/Dhaka). The [sandbox code revision](https://github.com/asmkhalid111/BornoMala/commit/07edcec35a3fd3c668c4fb84e13482e77e09e11e) is the interaction checkpoint. M10 remains open.
+
+| Area | Checkpoint status |
+|---|---|
+| Windows sandbox | Verified locally in WebView2 with the six-word fixture. The opt-in next-word row, acceptance and dismissal, candidate labels, and Clear output were exercised. Native TSF integration remains unverified for M10. |
+| User feedback | The owner saw suggestions after committing words and found the suggestions weak in everyday typing. The fixture can return generic fallback words for unfamiliar context. This is a qualitative observation about the fixture. |
+| Shared model | The trained KenLM candidate reached 9.50% top-three accuracy on held-out Bengali-script reviews versus 5.76% for news-only training. Windows still runs the bundled fixture. [Review comparison](REVIEW_COMPARISON.md#hosted-colab-result) |
+| Personalization | Deferred at the owner's request. Revisit opt-in, on-device ranking from explicit suggestion choices and personal dictionary additions after measuring the shared model. A later study should compare personalization on and off using messages typed after the learning period. |
+
+The documentation checkpoint reran the three JavaScript session tests and the Python fixture export check. Both passed. The native interaction results above come from the pinned sandbox code revision.
+
+When work resumes, freeze separate development and evaluation examples of everyday Bangla. Record three baselines:
+
+- **Word completion.** Record how many keystrokes are needed before the intended current word appears among the candidates.
+- **Spelling correction.** Record whether the intended correction appears on realistic errors and how often the engine suggests changing intentional spellings.
+- **Next-word prediction.** Score the shared KenLM model for top-three matches, vocabulary coverage, and natural continuations on a reviewed sample. If testing a mode that hides weak suggestions, report how often it shows suggestions alongside their accuracy.
+
+Use the [Windows trial protocol](WINDOWS_TYPING_TRIAL.md) for the model export and typing study. After reviewing corpus terms, verify the exported model's ranked outputs against the evaluator, then measure keystrokes, completion time, and latency in the sandbox. Compare context-aware ranking and personalization in later experiments against these baselines.
+
 ## What remains for the paper
 
 | Evidence | Present status |

@@ -609,6 +609,8 @@ The sequence below is the master dependency pathway. It may be adjusted when rea
 
 **Purpose:** Evaluate whether offline next-word prediction adds real value.
 
+**Current checkpoint:** The opt-in Windows sandbox interaction is verified with a six-word fixture. M10 research remains open. The next checkpoint evaluates the shared model on everyday Bangla. Per-user learning is deferred. See the [M10 checkpoint and resumption criteria](scripts/m10/RESEARCH_LOG.md#m10-checkpoint-and-resumption).
+
 ### Required work
 
 - Keep prediction separate from spelling suggestions and from the core input-method contract.

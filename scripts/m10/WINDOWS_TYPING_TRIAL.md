@@ -1,6 +1,6 @@
 # M10 Windows typing trial
 
-Recorded 2026-12-02 (Asia/Dhaka). **Status: sandbox fixture integration implemented.** Research-model timing and typing outcomes are pending.
+Recorded 2026-12-02 (Asia/Dhaka). **Status: Windows sandbox fixture interaction verified.** Research-model integration, timing, and typing outcomes are pending. See the [M10 checkpoint](RESEARCH_LOG.md#m10-checkpoint-and-resumption).
 
 ## Research question
 
