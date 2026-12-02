@@ -46,6 +46,8 @@ The benchmark preparation checkpoint adds [Bangla writing prompts](BENCHMARK_WRI
 
 The [public dialogue benchmark protocol](DIALOGUE_BENCHMARK.md) defines the next research comparison. The hosted run at [`73fd2af`](https://colab.research.google.com/github/asmkhalid111/BornoMala/blob/73fd2afb10440c6e7c955924caffcfc513544439/scripts/m10/colab_dialogue_benchmark.ipynb) produced the [archived freeze manifest](evidence/dialogue-benchmark-manifest.json). The owner-reported hosted Colab run retained **6,817 unique turns from 993 dialogues**, representing **61,367 next-word targets**. The audit found four exact overlaps with eligible BanglaTLit training rows. Exclude all frozen turns from both training pools before sampling, and record the resulting counts. The frozen-set SHA-256 is `fddb01bc55b663b018a4d2a7a2f42c57692942d08537ab43e9fd591f401af886`. Natural typing remains a separate evaluation question.
 
+The [two-model dialogue comparison](DIALOGUE_COMPARISON.md) fixes the token budget, score, and paired analysis before executing the hosted experiment. The hosted results are pending.
+
 ## What remains for the paper
 
 | Evidence | Present status |
