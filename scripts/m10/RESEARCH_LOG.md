@@ -48,7 +48,7 @@ The [public dialogue benchmark protocol](DIALOGUE_BENCHMARK.md) defines the next
 
 The [two-model dialogue comparison](DIALOGUE_COMPARISON.md) completed at `1817ae0`. On the frozen translated-dialogue test, news plus informal training improved top-three accuracy from **7.13% to 8.51%** (+1.38 percentage points, paired 95% interval +1.19 to +1.56) and reduced news accuracy from 17.29% to 14.55%. The totals and uncertainty interval were independently recomputed from the 993 exported dialogue records. See the [metrics](evidence/dialogue-comparison-metrics.json) and [paired counts](evidence/dialogue-paired-counts.json.gz).
 
-The [naturally written text evaluation plan](NATURAL_TEXT_EVALUATION.md) begins by screening MixSarc for native Bengali script alongside Latin-script words. The full-source Colab audit is pending.
+The [naturally written text evaluation](NATURAL_TEXT_EVALUATION.md) screened the pinned MixSarc release at `395f2ba`. Of 9,087 rows, 15 failed the contact-pattern screen and the remaining 9,072 failed the combined token-length or Bengali-letter check. Zero rows qualified. The [aggregate audit](evidence/mixsarc-audit.json) is archived. No model was scored.
 
 ## What remains for the paper
 
@@ -73,3 +73,4 @@ Record each future run's research question, pinned revision, dataset version and
 | [dialogue-benchmark-manifest.json](evidence/dialogue-benchmark-manifest.json) | `39a99f92eb83472553341e1fdcc83f7cd6c61834b1340e2c50a4247386fdc381` |
 | [dialogue-comparison-metrics.json](evidence/dialogue-comparison-metrics.json) | `295c8e24441a2f8eb8a3c46e77c98abefb8fbe87f8912cb3ae5138a52388b598` |
 | [dialogue-paired-counts.json.gz](evidence/dialogue-paired-counts.json.gz) | `a9e8da541ba29e2a66dcfb8a99203b793f11db3e761b587a9d145823f5edf01d` |
+| [mixsarc-audit.json](evidence/mixsarc-audit.json) | `c094ff06fd18045d298983dff67adb96dc8538a67619dbbda08ae00ceab31e47` |
