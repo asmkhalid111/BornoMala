@@ -40,6 +40,8 @@ The largest gain was on command text, with 86 additional hits over news-only Ken
 
 **Decision recorded.** Compare news-only with news plus filtered informal text at comparable token budgets. Freeze a separate everyday evaluation source before training. Use older authored probes for continuity. Check a repeatable sample of Latin-script candidates with Bangla readers before calling them code-switched English examples.
 
+The [informal Bangla comparison protocol](INFORMAL_COMPARISON_PROTOCOL.md) records the proposed independent benchmark, controls, and evidence to capture for the next experiment.
+
 ## What remains for the paper
 
 | Evidence | Present status |
