@@ -48,6 +48,8 @@ The [public dialogue benchmark protocol](DIALOGUE_BENCHMARK.md) defines the next
 
 The [two-model dialogue comparison](DIALOGUE_COMPARISON.md) completed at `1817ae0`. On the frozen translated-dialogue test, news plus informal training improved top-three accuracy from **7.13% to 8.51%** (+1.38 percentage points, paired 95% interval +1.19 to +1.56) and reduced news accuracy from 17.29% to 14.55%. The totals and uncertainty interval were independently recomputed from the 993 exported dialogue records. See the [metrics](evidence/dialogue-comparison-metrics.json) and [paired counts](evidence/dialogue-paired-counts.json.gz).
 
+The [naturally written text evaluation plan](NATURAL_TEXT_EVALUATION.md) begins by screening MixSarc for native Bengali script alongside Latin-script words. The full-source Colab audit is pending.
+
 ## What remains for the paper
 
 | Evidence | Present status |
