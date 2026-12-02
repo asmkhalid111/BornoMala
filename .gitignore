@@ -40,6 +40,9 @@ compile_flags.txt
 *.dll
 *.log
 
+# Local M10 builds, caches, datasets, and model exports
+/.m10-local/
+
 # Dataset Cache
 scripts/.cache/
 *.tar.gz

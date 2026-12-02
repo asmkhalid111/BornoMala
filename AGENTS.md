@@ -52,3 +52,11 @@ This file defines non-negotiable operational rules for all AI coding agents work
 2. **Automated Baseline:** Every milestone must include automated tests that run locally via reproducible commands and can run in CI.
 3. **Regression Discipline:** All previous tests must continue to pass before declaring a milestone complete.
 4. **Completion Report:** Every milestone must conclude with the standard completion report documenting files changed, architectural decisions, exact commands, test results, manual verification, known issues, acceptance criteria evidence, and next steps.
+
+---
+
+## 5. Windows project storage
+
+1. Run local BornoMala work from the active checkout on the project drive (currently `E:`). Put generated builds, dependency caches, datasets, model exports, and temporary experiment files on that drive.
+2. Keep untracked M10 outputs under `.m10-local/` in the project-drive checkout. Keep reproducibility scripts and approved aggregate evidence in their tracked locations.
+3. If the project-drive checkout is inaccessible or read-only, stop the affected local build or experiment and report the access issue. Resume when the project-drive checkout is writable.

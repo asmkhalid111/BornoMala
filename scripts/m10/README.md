@@ -18,8 +18,14 @@ The baseline always offers the same three training words. Frequency ties are sor
 
 ### Local replay
 
-From the root of a clean checkout, with the output written to a chosen location:
+Run from the root of a clean checkout on the project drive (currently `E:`). Keep generated M10 files in the ignored `.m10-local/` directory. Point build outputs, Cargo and npm caches, temporary working files, datasets, and exported models there when running local experiments. Keep approved aggregate evidence in `scripts/m10/evidence/`.
 
 ```powershell
-python scripts/m10/frequency_baseline.py --revision (git rev-parse HEAD) --output "$env:TEMP/m10-smoke-metrics.json"
+$projectRoot = git rev-parse --show-toplevel
+if ($LASTEXITCODE -ne 0 -or $projectRoot -notmatch '^E:[/\\]') {
+    throw "Open the BornoMala checkout on E: before running the local experiment."
+}
+$m10Local = Join-Path $projectRoot '.m10-local'
+New-Item -ItemType Directory -Path $m10Local -Force | Out-Null
+python scripts/m10/frequency_baseline.py --revision (git rev-parse HEAD) --output (Join-Path $m10Local 'm10-smoke-metrics.json')
 ```
