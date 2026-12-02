@@ -46,7 +46,7 @@ The benchmark preparation checkpoint adds [Bangla writing prompts](BENCHMARK_WRI
 
 The [public dialogue benchmark protocol](DIALOGUE_BENCHMARK.md) defines the next research comparison. The hosted run at [`73fd2af`](https://colab.research.google.com/github/asmkhalid111/BornoMala/blob/73fd2afb10440c6e7c955924caffcfc513544439/scripts/m10/colab_dialogue_benchmark.ipynb) produced the [archived freeze manifest](evidence/dialogue-benchmark-manifest.json). The owner-reported hosted Colab run retained **6,817 unique turns from 993 dialogues**, representing **61,367 next-word targets**. The audit found four exact overlaps with eligible BanglaTLit training rows. Exclude all frozen turns from both training pools before sampling, and record the resulting counts. The frozen-set SHA-256 is `fddb01bc55b663b018a4d2a7a2f42c57692942d08537ab43e9fd591f401af886`. Natural typing remains a separate evaluation question.
 
-The [two-model dialogue comparison](DIALOGUE_COMPARISON.md) fixes the token budget, score, and paired analysis before executing the hosted experiment. The hosted results are pending.
+The [two-model dialogue comparison](DIALOGUE_COMPARISON.md) completed at `1817ae0`. On the frozen translated-dialogue test, news plus informal training improved top-three accuracy from **7.13% to 8.51%** (+1.38 percentage points, paired 95% interval +1.19 to +1.56) and reduced news accuracy from 17.29% to 14.55%. The totals and uncertainty interval were independently recomputed from the 993 exported dialogue records. See the [metrics](evidence/dialogue-comparison-metrics.json) and [paired counts](evidence/dialogue-paired-counts.json.gz).
 
 ## What remains for the paper
 
@@ -69,3 +69,5 @@ Record each future run's research question, pinned revision, dataset version and
 | [m10-smoke-metrics.json](evidence/m10-smoke-metrics.json) | `0f0d135d58879641bd6f534927d9fa08bff1e4bff0fbbf3c01d07b54abf37a3f` |
 | [pilot-metrics.json](evidence/pilot-metrics.json) | `4ee1ba1cbbcd9792f499781396699719b58bccbfac41e78686617d0e5a133c67` |
 | [dialogue-benchmark-manifest.json](evidence/dialogue-benchmark-manifest.json) | `39a99f92eb83472553341e1fdcc83f7cd6c61834b1340e2c50a4247386fdc381` |
+| [dialogue-comparison-metrics.json](evidence/dialogue-comparison-metrics.json) | `295c8e24441a2f8eb8a3c46e77c98abefb8fbe87f8912cb3ae5138a52388b598` |
+| [dialogue-paired-counts.json.gz](evidence/dialogue-paired-counts.json.gz) | `a9e8da541ba29e2a66dcfb8a99203b793f11db3e761b587a9d145823f5edf01d` |
