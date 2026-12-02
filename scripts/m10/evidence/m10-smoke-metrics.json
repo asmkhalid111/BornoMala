@@ -1,0 +1,21 @@
+{
+  "fixture_sha256": "3d9e1a0fa65b0a16e06330d9ce2b67175dd97fa15e21891d5e7ec283c0245d1e",
+  "fixture_version": "m10-colab-smoke-v1",
+  "git_commit": "627c1885539379640f0f59c06594eed739ed617b",
+  "k": 3,
+  "metrics": {
+    "evaluated_targets": 17,
+    "hit_rate_at_k": 0.29411764705882354,
+    "hits_at_k": 5,
+    "out_of_vocabulary_targets": 3,
+    "predictions": [
+      "আজ",
+      "file",
+      "আমি"
+    ],
+    "test_sentences": 5,
+    "train_sentences": 8,
+    "train_vocabulary": 19
+  },
+  "purpose": "environment smoke test"
+}

@@ -1,0 +1,59 @@
+{
+  "arpa_sha256": "af108d4dbfee8eb7ef9db87bf528345b6907d4be2b875a2f69ebfacd23f25419",
+  "data": {
+    "archive_sha256": "7624300acee975a4344510bdacb000dd63c6709aa76ef3e922805c031bc22b49",
+    "authored_sha256": "a722cf3d0bf370ad450771e91a2206455374c7e597bb1937fa56dc39ee5d4c86",
+    "splits": {
+      "everyday": {
+        "sentences": 12,
+        "sha256": "11e97f575c99d8a6422810ce562cbf773f3260b35da885f2c4fca83a254597ed"
+      },
+      "mixed": {
+        "sentences": 12,
+        "sha256": "58520846b891dc2b19674ef3e4d45deac5abaa3dfa8f1ff50f7d0e2efe0e086f"
+      },
+      "news": {
+        "sentences": 48,
+        "sha256": "8395ea53834f7990539a8fba787fd52aaf823881d312aa54ded971c31b391dba"
+      },
+      "train": {
+        "sentences": 6000,
+        "sha256": "b263795ed8ae8bfbf6abed5509eab496b867b35bc9bd6f15b8c7194cb5821c29"
+      }
+    }
+  },
+  "frequency_predictions": [
+    "\u0993",
+    "\u0995\u09b0\u09c7",
+    "\u09b9\u09af\u09bc\u09c7\u099b\u09c7"
+  ],
+  "git_commit": "f9fbca2cca2f304070df57f4fca0b0bf15103496",
+  "kenlm_revision": "4cb443e60b7bf2c0ddf3c745378f76cb59e254e5",
+  "results": {
+    "everyday": {
+      "frequency_hit_rate_at_3": 0.02,
+      "frequency_hits_at_3": 1,
+      "kenlm_hit_rate_at_3": 0.02,
+      "kenlm_hits_at_3": 1,
+      "out_of_vocabulary_targets": 12,
+      "targets": 50
+    },
+    "mixed": {
+      "frequency_hit_rate_at_3": 0.0,
+      "frequency_hits_at_3": 0,
+      "kenlm_hit_rate_at_3": 0.037037037037037035,
+      "kenlm_hits_at_3": 2,
+      "out_of_vocabulary_targets": 17,
+      "targets": 54
+    },
+    "news": {
+      "frequency_hit_rate_at_3": 0.03595890410958904,
+      "frequency_hits_at_3": 21,
+      "kenlm_hit_rate_at_3": 0.1780821917808219,
+      "kenlm_hits_at_3": 104,
+      "out_of_vocabulary_targets": 66,
+      "targets": 584
+    }
+  },
+  "vocabulary_size": 15831
+}

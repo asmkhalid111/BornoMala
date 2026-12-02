@@ -1,0 +1,62 @@
+# BornoMala M10 research log
+
+Recorded 2026-12-02 (Asia/Dhaka) from the project owner's hosted Colab outputs and the experiment code. The study asks whether a compact offline predictor can improve everyday Bangla and mixed Bangla–English typing. The work through this entry is exploratory. Product adoption is evidence-gated in the [M10 roadmap](../../ROADMAP.md#L608).
+
+## Run register
+
+| Run | Question | Pinned Colab revision | Method | Recorded outputs and verification |
+|---|---|---|---|---|
+| CPU smoke test | Can the same code and inputs reproduce the same result? | [627c188](https://colab.research.google.com/github/asmkhalid111/BornoMala/blob/627c1885539379640f0f59c06594eed739ed617b/scripts/m10/colab_cpu_smoke.ipynb) | [Smoke protocol](README.md#colab) | [Metrics](evidence/m10-smoke-metrics.json). Two owner-reported Colab runs matched the local file SHA-256. The fixture result was 5 top-three hits out of 17. |
+| First KenLM pilot | Does a trigram beat a global word-frequency baseline? | [f9fbca2](https://colab.research.google.com/github/asmkhalid111/BornoMala/blob/f9fbca2cca2f304070df57f4fca0b0bf15103496/scripts/m10/colab_kenlm_pilot.ipynb) | [Pilot protocol](PILOT.md) | [Metrics](evidence/pilot-metrics.json). One completed hosted run. All four prepared split hashes matched the local preparation. |
+| Training data comparison | Do short commands and English substitutions help outside news? | [339cb78](https://colab.research.google.com/github/asmkhalid111/BornoMala/blob/339cb78274ffb873934cad929000f12d0c279584/scripts/m10/colab_kenlm_adaptation.ipynb) | [Adaptation protocol](ADAPTATION.md) | [Metrics](evidence/adaptation-metrics.json) and [data manifest](evidence/adaptation-manifest.json). One completed hosted run across three conditions. All four test hashes matched across conditions. |
+| Informal corpus audit | Is BanglaTLit usable to study informal and mixed-script text? | [dfda1a2](https://colab.research.google.com/github/asmkhalid111/BornoMala/blob/dfda1a2d02b8192fd551c64ad5afddce2436c7a0/scripts/m10/colab_informal_corpus_audit.ipynb) | [Audit protocol](CORPUS_AUDIT.md) | [Audit JSON](evidence/corpus-audit.json). One completed hosted run. The training file matched the upstream SHA-256. This run counted and compared rows. |
+
+The pinned link opens the historical notebook. Set its `REVISION` field to the full commit shown in the URL to replay that version. The notebooks download the pinned inputs. This directory contains the aggregate JSON outputs provided by the owner, with hashes for the archived copies. External corpora, excerpts of comments, personal information, and trained model artifacts are outside this evidence set.
+
+## Results and decisions
+
+**First KenLM pilot.** Both models trained on 6,000 Leipzig news sentences and were tested on identical targets. A top-three hit means the actual next word occurs among the model's three suggestions. The evaluator uses the true prior words and counts any out-of-vocabulary target as a miss.
+
+| Test text | Frequency baseline | KenLM |
+|---|---:|---:|
+| News | 21 / 584 (3.6%) | 104 / 584 (17.8%) |
+| Everyday | 1 / 50 (2.0%) | 1 / 50 (2.0%) |
+| Mixed script | 0 / 54 (0.0%) | 2 / 54 (3.7%) |
+
+Keep KenLM as a reference. The news score supports modeling context in this domain. Each authored everyday and mixed group contained only 12 sentences.
+
+**Training data comparison.** The three conditions used 6,000 sentences each. They used 74,602 training tokens for news only and 62,374 for each of the two command conditions. The third condition replaced one word in each of 577 command sentences. The command and substitution comparison held token count constant.
+
+| Test text | News only | News + commands | News + commands with English substitutions |
+|---|---:|---:|---:|
+| News | 104 / 584 (17.8%) | 88 / 584 (15.1%) | 88 / 584 (15.1%) |
+| Commands | 23 / 366 (6.3%) | 109 / 366 (29.8%) | 97 / 366 (26.5%) |
+| Everyday | 3 / 67 (4.5%) | 2 / 67 (3.0%) | 2 / 67 (3.0%) |
+| Mixed script | 4 / 79 (5.1%) | 5 / 79 (6.3%) | 6 / 79 (7.6%) |
+
+The largest gain was on command text, with 86 additional hits over news-only KenLM. English substitutions reduced unseen mixed-script targets from 19 to 11 compared with the plain command model, with one additional correct top-three prediction. Keep both as exploratory results. The 16-sentence mixed-script set is too small to estimate the practical benefit.
+
+**Informal corpus audit.** The published training file contained every one of the 2,313 eligible unique test rows after normalization. It also contained all 1,390 eligible unique validation rows, with seven shared between validation and test. Subtracting those 3,696 distinct rows from 39,510 eligible unique training rows left 35,814 candidates. Of these, 1,214 contained both Bengali and Latin-script tokens. The script classifies scripts, so the Latin tokens can include names, English, or Romanized Bangla. The everyday and mixed-script probes in both model experiments use AI-authored examples. None of the prior authored probes exactly overlapped with the eligible BanglaTLit training rows.
+
+**Decision recorded.** Compare news-only with news plus filtered informal text at comparable token budgets. Freeze a separate everyday evaluation source before training. Use older authored probes for continuity. Check a repeatable sample of Latin-script candidates with Bangla readers before calling them code-switched English examples.
+
+## What remains for the paper
+
+| Evidence | Present status |
+|---|---|
+| Data lineage and methods | Pinned code, source references, split rules, identifiers and available fingerprints. Independent everyday and verified mixed-language evaluation are pending. Review corpus permissions and privacy before sharing derived models or excerpts. |
+| Reproducibility | Smoke test reproduced across environments. Later runs completed once in hosted Colab. Exact CPU, Python and OS/package versions and elapsed time were not captured in the uploaded outputs. |
+| Strength of comparison | Exploratory aggregate scores and negative results are preserved. Future runs need paired sentence-level results or aggregates that support uncertainty estimates. Training budgets should be comparable by tokens for the next experiment. |
+| Claims about typing | No typing time, suggestion acceptance, p95 latency, or Windows memory evidence yet. These require their own protocol. |
+
+Record each future run's research question, pinned revision, dataset version and hashes, split rule, training budget, model settings, seeds where relevant, environment versions, elapsed time, raw aggregate outputs, and limitations. Record deviations before interpreting the score. The [ACL Rolling Review responsible NLP checklist](https://aclrollingreview.org/static/responsibleNLPresearch.pdf) provides a reference for what to report in an eventual NLP submission.
+
+## Archived JSON checksums
+
+| File | SHA-256 |
+|---|---|
+| [adaptation-manifest.json](evidence/adaptation-manifest.json) | `f71ca45e438335b36b7cd578b296ccdc315b08c1baeb52e051e1f5b4de73f954` |
+| [adaptation-metrics.json](evidence/adaptation-metrics.json) | `8d345aee2360582485c30dedb57ed13d2f44904e84d4957ef3c15b8b69eb4155` |
+| [corpus-audit.json](evidence/corpus-audit.json) | `1f1eb4d97b6c89fbec3cab4b5ae34d626bfde2b04d74374188e2446794c6dcfc` |
+| [m10-smoke-metrics.json](evidence/m10-smoke-metrics.json) | `0f0d135d58879641bd6f534927d9fa08bff1e4bff0fbbf3c01d07b54abf37a3f` |
+| [pilot-metrics.json](evidence/pilot-metrics.json) | `4ee1ba1cbbcd9792f499781396699719b58bccbfac41e78686617d0e5a133c67` |

@@ -1,0 +1,319 @@
+{
+  "data": {
+    "authored_sha256": "66098e7b7730d04aed667f62168cddbab444e03a2d1b0fe9a52e304199fd572e",
+    "conditions": {
+      "news_commands": {
+        "commands": {
+          "sentences": 80,
+          "sha256": "7130dbf3d60854c66b925d4d7b744a4a169bd7b175dba8c7c874b6aa5099eb4f",
+          "tokens": 446
+        },
+        "everyday": {
+          "sentences": 16,
+          "sha256": "5d7922d128265cf7cbc54bdbc4672902527659158704c3dbdf279c1f57f35b43",
+          "tokens": 83
+        },
+        "mixed": {
+          "sentences": 16,
+          "sha256": "cb3c0ef4eeb232e24caa0a0b3a0c5f1c248b64069c8d8bfeefd543139f358173",
+          "tokens": 95
+        },
+        "news": {
+          "sentences": 48,
+          "sha256": "8395ea53834f7990539a8fba787fd52aaf823881d312aa54ded971c31b391dba",
+          "tokens": 632
+        },
+        "train": {
+          "sentences": 6000,
+          "sha256": "ad711f1c5e3df60599d044a59d6eedb20efdb4e68cca8a927c2dfd93e6e10d45",
+          "tokens": 62374
+        }
+      },
+      "news_commands_mixed": {
+        "commands": {
+          "sentences": 80,
+          "sha256": "7130dbf3d60854c66b925d4d7b744a4a169bd7b175dba8c7c874b6aa5099eb4f",
+          "tokens": 446
+        },
+        "everyday": {
+          "sentences": 16,
+          "sha256": "5d7922d128265cf7cbc54bdbc4672902527659158704c3dbdf279c1f57f35b43",
+          "tokens": 83
+        },
+        "mixed": {
+          "sentences": 16,
+          "sha256": "cb3c0ef4eeb232e24caa0a0b3a0c5f1c248b64069c8d8bfeefd543139f358173",
+          "tokens": 95
+        },
+        "news": {
+          "sentences": 48,
+          "sha256": "8395ea53834f7990539a8fba787fd52aaf823881d312aa54ded971c31b391dba",
+          "tokens": 632
+        },
+        "train": {
+          "sentences": 6000,
+          "sha256": "dc1716f126093a8e0977494ca313f1d78f8f903ded3044c0d86311e3114b9c59",
+          "tokens": 62374
+        }
+      },
+      "news_only": {
+        "commands": {
+          "sentences": 80,
+          "sha256": "7130dbf3d60854c66b925d4d7b744a4a169bd7b175dba8c7c874b6aa5099eb4f",
+          "tokens": 446
+        },
+        "everyday": {
+          "sentences": 16,
+          "sha256": "5d7922d128265cf7cbc54bdbc4672902527659158704c3dbdf279c1f57f35b43",
+          "tokens": 83
+        },
+        "mixed": {
+          "sentences": 16,
+          "sha256": "cb3c0ef4eeb232e24caa0a0b3a0c5f1c248b64069c8d8bfeefd543139f358173",
+          "tokens": 95
+        },
+        "news": {
+          "sentences": 48,
+          "sha256": "8395ea53834f7990539a8fba787fd52aaf823881d312aa54ded971c31b391dba",
+          "tokens": 632
+        },
+        "train": {
+          "sentences": 6000,
+          "sha256": "b263795ed8ae8bfbf6abed5509eab496b867b35bc9bd6f15b8c7194cb5821c29",
+          "tokens": 74602
+        }
+      }
+    },
+    "leipzig_pilot_manifest_sha256": "4fbf391279e2a744649bd1ef380e0984167c5cf2e33ffb1de9da4bf41e977b30",
+    "massive": {
+      "revision": "cf8448dca459d700b8a250b270e57f6d1444bf3e",
+      "test_sha256": "71996ba55c7c133ef516b7b032d74f2ba40ca04ff5e1796cc87b4b05ed01c019",
+      "train_sha256": "947f65c28cce0d9a57c16bc1a99df08f84e9b7599dff25f47fd5b9760256c17d"
+    },
+    "replaced_command_rows": 577
+  },
+  "models": {
+    "news_commands": {
+      "arpa_sha256": "df5632e7cd7bb8ef4ec08b112207900fe2c3206f41892e0d6eaf96e834ec1cd6",
+      "data": {
+        "splits": {
+          "commands": {
+            "sentences": 80,
+            "sha256": "7130dbf3d60854c66b925d4d7b744a4a169bd7b175dba8c7c874b6aa5099eb4f",
+            "tokens": 446
+          },
+          "everyday": {
+            "sentences": 16,
+            "sha256": "5d7922d128265cf7cbc54bdbc4672902527659158704c3dbdf279c1f57f35b43",
+            "tokens": 83
+          },
+          "mixed": {
+            "sentences": 16,
+            "sha256": "cb3c0ef4eeb232e24caa0a0b3a0c5f1c248b64069c8d8bfeefd543139f358173",
+            "tokens": 95
+          },
+          "news": {
+            "sentences": 48,
+            "sha256": "8395ea53834f7990539a8fba787fd52aaf823881d312aa54ded971c31b391dba",
+            "tokens": 632
+          },
+          "train": {
+            "sentences": 6000,
+            "sha256": "ad711f1c5e3df60599d044a59d6eedb20efdb4e68cca8a927c2dfd93e6e10d45",
+            "tokens": 62374
+          }
+        }
+      },
+      "frequency_predictions": [
+        "\u0995\u09b0\u09c7",
+        "\u0986\u09ae\u09be\u09b0",
+        "\u0993"
+      ],
+      "git_commit": "339cb78274ffb873934cad929000f12d0c279584",
+      "kenlm_revision": "4cb443e60b7bf2c0ddf3c745378f76cb59e254e5",
+      "results": {
+        "commands": {
+          "frequency_hit_rate_at_3": 0.04918032786885246,
+          "frequency_hits_at_3": 18,
+          "kenlm_hit_rate_at_3": 0.2978142076502732,
+          "kenlm_hits_at_3": 109,
+          "out_of_vocabulary_targets": 31,
+          "targets": 366
+        },
+        "everyday": {
+          "frequency_hit_rate_at_3": 0.014925373134328358,
+          "frequency_hits_at_3": 1,
+          "kenlm_hit_rate_at_3": 0.029850746268656716,
+          "kenlm_hits_at_3": 2,
+          "out_of_vocabulary_targets": 12,
+          "targets": 67
+        },
+        "mixed": {
+          "frequency_hit_rate_at_3": 0.05063291139240506,
+          "frequency_hits_at_3": 4,
+          "kenlm_hit_rate_at_3": 0.06329113924050633,
+          "kenlm_hits_at_3": 5,
+          "out_of_vocabulary_targets": 19,
+          "targets": 79
+        },
+        "news": {
+          "frequency_hit_rate_at_3": 0.025684931506849314,
+          "frequency_hits_at_3": 15,
+          "kenlm_hit_rate_at_3": 0.1506849315068493,
+          "kenlm_hits_at_3": 88,
+          "out_of_vocabulary_targets": 72,
+          "targets": 584
+        }
+      },
+      "vocabulary_size": 13816
+    },
+    "news_commands_mixed": {
+      "arpa_sha256": "81d01af39253064814622c85b1b3da719133951da35fd338284d1a0a1c1d661f",
+      "data": {
+        "splits": {
+          "commands": {
+            "sentences": 80,
+            "sha256": "7130dbf3d60854c66b925d4d7b744a4a169bd7b175dba8c7c874b6aa5099eb4f",
+            "tokens": 446
+          },
+          "everyday": {
+            "sentences": 16,
+            "sha256": "5d7922d128265cf7cbc54bdbc4672902527659158704c3dbdf279c1f57f35b43",
+            "tokens": 83
+          },
+          "mixed": {
+            "sentences": 16,
+            "sha256": "cb3c0ef4eeb232e24caa0a0b3a0c5f1c248b64069c8d8bfeefd543139f358173",
+            "tokens": 95
+          },
+          "news": {
+            "sentences": 48,
+            "sha256": "8395ea53834f7990539a8fba787fd52aaf823881d312aa54ded971c31b391dba",
+            "tokens": 632
+          },
+          "train": {
+            "sentences": 6000,
+            "sha256": "dc1716f126093a8e0977494ca313f1d78f8f903ded3044c0d86311e3114b9c59",
+            "tokens": 62374
+          }
+        }
+      },
+      "frequency_predictions": [
+        "\u0995\u09b0\u09c7",
+        "\u0986\u09ae\u09be\u09b0",
+        "\u0993"
+      ],
+      "git_commit": "339cb78274ffb873934cad929000f12d0c279584",
+      "kenlm_revision": "4cb443e60b7bf2c0ddf3c745378f76cb59e254e5",
+      "results": {
+        "commands": {
+          "frequency_hit_rate_at_3": 0.04918032786885246,
+          "frequency_hits_at_3": 18,
+          "kenlm_hit_rate_at_3": 0.2650273224043716,
+          "kenlm_hits_at_3": 97,
+          "out_of_vocabulary_targets": 31,
+          "targets": 366
+        },
+        "everyday": {
+          "frequency_hit_rate_at_3": 0.014925373134328358,
+          "frequency_hits_at_3": 1,
+          "kenlm_hit_rate_at_3": 0.029850746268656716,
+          "kenlm_hits_at_3": 2,
+          "out_of_vocabulary_targets": 12,
+          "targets": 67
+        },
+        "mixed": {
+          "frequency_hit_rate_at_3": 0.05063291139240506,
+          "frequency_hits_at_3": 4,
+          "kenlm_hit_rate_at_3": 0.0759493670886076,
+          "kenlm_hits_at_3": 6,
+          "out_of_vocabulary_targets": 11,
+          "targets": 79
+        },
+        "news": {
+          "frequency_hit_rate_at_3": 0.025684931506849314,
+          "frequency_hits_at_3": 15,
+          "kenlm_hit_rate_at_3": 0.1506849315068493,
+          "kenlm_hits_at_3": 88,
+          "out_of_vocabulary_targets": 72,
+          "targets": 584
+        }
+      },
+      "vocabulary_size": 13829
+    },
+    "news_only": {
+      "arpa_sha256": "af108d4dbfee8eb7ef9db87bf528345b6907d4be2b875a2f69ebfacd23f25419",
+      "data": {
+        "splits": {
+          "commands": {
+            "sentences": 80,
+            "sha256": "7130dbf3d60854c66b925d4d7b744a4a169bd7b175dba8c7c874b6aa5099eb4f",
+            "tokens": 446
+          },
+          "everyday": {
+            "sentences": 16,
+            "sha256": "5d7922d128265cf7cbc54bdbc4672902527659158704c3dbdf279c1f57f35b43",
+            "tokens": 83
+          },
+          "mixed": {
+            "sentences": 16,
+            "sha256": "cb3c0ef4eeb232e24caa0a0b3a0c5f1c248b64069c8d8bfeefd543139f358173",
+            "tokens": 95
+          },
+          "news": {
+            "sentences": 48,
+            "sha256": "8395ea53834f7990539a8fba787fd52aaf823881d312aa54ded971c31b391dba",
+            "tokens": 632
+          },
+          "train": {
+            "sentences": 6000,
+            "sha256": "b263795ed8ae8bfbf6abed5509eab496b867b35bc9bd6f15b8c7194cb5821c29",
+            "tokens": 74602
+          }
+        }
+      },
+      "frequency_predictions": [
+        "\u0993",
+        "\u0995\u09b0\u09c7",
+        "\u09b9\u09af\u09bc\u09c7\u099b\u09c7"
+      ],
+      "git_commit": "339cb78274ffb873934cad929000f12d0c279584",
+      "kenlm_revision": "4cb443e60b7bf2c0ddf3c745378f76cb59e254e5",
+      "results": {
+        "commands": {
+          "frequency_hit_rate_at_3": 0.0273224043715847,
+          "frequency_hits_at_3": 10,
+          "kenlm_hit_rate_at_3": 0.06284153005464481,
+          "kenlm_hits_at_3": 23,
+          "out_of_vocabulary_targets": 78,
+          "targets": 366
+        },
+        "everyday": {
+          "frequency_hit_rate_at_3": 0.0,
+          "frequency_hits_at_3": 0,
+          "kenlm_hit_rate_at_3": 0.04477611940298507,
+          "kenlm_hits_at_3": 3,
+          "out_of_vocabulary_targets": 14,
+          "targets": 67
+        },
+        "mixed": {
+          "frequency_hit_rate_at_3": 0.05063291139240506,
+          "frequency_hits_at_3": 4,
+          "kenlm_hit_rate_at_3": 0.05063291139240506,
+          "kenlm_hits_at_3": 4,
+          "out_of_vocabulary_targets": 23,
+          "targets": 79
+        },
+        "news": {
+          "frequency_hit_rate_at_3": 0.03595890410958904,
+          "frequency_hits_at_3": 21,
+          "kenlm_hit_rate_at_3": 0.1780821917808219,
+          "kenlm_hits_at_3": 104,
+          "out_of_vocabulary_targets": 66,
+          "targets": 584
+        }
+      },
+      "vocabulary_size": 15831
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "authored_sha256": "66098e7b7730d04aed667f62168cddbab444e03a2d1b0fe9a52e304199fd572e",
+  "conditions": {
+    "news_commands": {
+      "commands": {
+        "sentences": 80,
+        "sha256": "7130dbf3d60854c66b925d4d7b744a4a169bd7b175dba8c7c874b6aa5099eb4f",
+        "tokens": 446
+      },
+      "everyday": {
+        "sentences": 16,
+        "sha256": "5d7922d128265cf7cbc54bdbc4672902527659158704c3dbdf279c1f57f35b43",
+        "tokens": 83
+      },
+      "mixed": {
+        "sentences": 16,
+        "sha256": "cb3c0ef4eeb232e24caa0a0b3a0c5f1c248b64069c8d8bfeefd543139f358173",
+        "tokens": 95
+      },
+      "news": {
+        "sentences": 48,
+        "sha256": "8395ea53834f7990539a8fba787fd52aaf823881d312aa54ded971c31b391dba",
+        "tokens": 632
+      },
+      "train": {
+        "sentences": 6000,
+        "sha256": "ad711f1c5e3df60599d044a59d6eedb20efdb4e68cca8a927c2dfd93e6e10d45",
+        "tokens": 62374
+      }
+    },
+    "news_commands_mixed": {
+      "commands": {
+        "sentences": 80,
+        "sha256": "7130dbf3d60854c66b925d4d7b744a4a169bd7b175dba8c7c874b6aa5099eb4f",
+        "tokens": 446
+      },
+      "everyday": {
+        "sentences": 16,
+        "sha256": "5d7922d128265cf7cbc54bdbc4672902527659158704c3dbdf279c1f57f35b43",
+        "tokens": 83
+      },
+      "mixed": {
+        "sentences": 16,
+        "sha256": "cb3c0ef4eeb232e24caa0a0b3a0c5f1c248b64069c8d8bfeefd543139f358173",
+        "tokens": 95
+      },
+      "news": {
+        "sentences": 48,
+        "sha256": "8395ea53834f7990539a8fba787fd52aaf823881d312aa54ded971c31b391dba",
+        "tokens": 632
+      },
+      "train": {
+        "sentences": 6000,
+        "sha256": "dc1716f126093a8e0977494ca313f1d78f8f903ded3044c0d86311e3114b9c59",
+        "tokens": 62374
+      }
+    },
+    "news_only": {
+      "commands": {
+        "sentences": 80,
+        "sha256": "7130dbf3d60854c66b925d4d7b744a4a169bd7b175dba8c7c874b6aa5099eb4f",
+        "tokens": 446
+      },
+      "everyday": {
+        "sentences": 16,
+        "sha256": "5d7922d128265cf7cbc54bdbc4672902527659158704c3dbdf279c1f57f35b43",
+        "tokens": 83
+      },
+      "mixed": {
+        "sentences": 16,
+        "sha256": "cb3c0ef4eeb232e24caa0a0b3a0c5f1c248b64069c8d8bfeefd543139f358173",
+        "tokens": 95
+      },
+      "news": {
+        "sentences": 48,
+        "sha256": "8395ea53834f7990539a8fba787fd52aaf823881d312aa54ded971c31b391dba",
+        "tokens": 632
+      },
+      "train": {
+        "sentences": 6000,
+        "sha256": "b263795ed8ae8bfbf6abed5509eab496b867b35bc9bd6f15b8c7194cb5821c29",
+        "tokens": 74602
+      }
+    }
+  },
+  "leipzig_pilot_manifest_sha256": "4fbf391279e2a744649bd1ef380e0984167c5cf2e33ffb1de9da4bf41e977b30",
+  "massive": {
+    "revision": "cf8448dca459d700b8a250b270e57f6d1444bf3e",
+    "test_sha256": "71996ba55c7c133ef516b7b032d74f2ba40ca04ff5e1796cc87b4b05ed01c019",
+    "train_sha256": "947f65c28cce0d9a57c16bc1a99df08f84e9b7599dff25f47fd5b9760256c17d"
+  },
+  "replaced_command_rows": 577
+}

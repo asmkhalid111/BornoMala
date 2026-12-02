@@ -1,5 +1,7 @@
 # M10 CPU baseline smoke test
 
+The [M10 research log](RESEARCH_LOG.md) indexes every recorded Colab run, its pinned notebook, results, and limitations.
+
 This checkpoint verifies the GitHub-to-Colab handoff and deterministic metrics. The committed fixture contains original examples with fixed train and test splits. Its scores describe the fixture alone.
 
 ## Colab

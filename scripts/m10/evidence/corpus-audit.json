@@ -1,0 +1,52 @@
+{
+  "dataset_revision": "22cacbaac72bf6ee828f9d6be1e28bfd7a84843f",
+  "exact_normalized_overlaps": {
+    "train_vs_project_probes": 0,
+    "train_vs_test": 2313,
+    "train_vs_validation": 1390,
+    "validation_vs_test": 7
+  },
+  "git_commit": "dfda1a2d02b8192fd551c64ad5afddce2436c7a0",
+  "published_splits": {
+    "test": {
+      "file": "BanglaTLiT_test.csv",
+      "filter_counts": {
+        "excluded_contact_like_rows": 31,
+        "excluded_length_or_script": 151,
+        "input_rows": 2500,
+        "normalized_duplicates": 5
+      },
+      "rows_with_bengali_and_latin_words": 52,
+      "rows_without_latin_words": 2261,
+      "sha256": "2f6138698a2b2955e9eebbf390d98c91e20b5ad10d20c5c85edb8fbf3aa2f515"
+    },
+    "train": {
+      "file": "BanglaTLit_train.csv",
+      "filter_counts": {
+        "excluded_contact_like_rows": 328,
+        "excluded_length_or_script": 205408,
+        "input_rows": 245727,
+        "normalized_duplicates": 481
+      },
+      "rows_with_bengali_and_latin_words": 1282,
+      "rows_without_latin_words": 38228,
+      "sha256": "b0c8b7bff33b6cb5edb20902b933a6d8a980173370cf2ac05b283ad3ae8f23da"
+    },
+    "validation": {
+      "file": "BanglaTLiT_val.csv",
+      "filter_counts": {
+        "excluded_contact_like_rows": 21,
+        "excluded_length_or_script": 86,
+        "input_rows": 1500,
+        "normalized_duplicates": 3
+      },
+      "rows_with_bengali_and_latin_words": 16,
+      "rows_without_latin_words": 1374,
+      "sha256": "0aa8895b2e3ad7cae8609e7b5f1f997e43ee4fe2768fcbc6d1840f1a956fb581"
+    }
+  },
+  "train_after_reserving_benchmarks": {
+    "rows_with_bengali_and_latin_words": 1214,
+    "rows_without_latin_words": 34600
+  }
+}
