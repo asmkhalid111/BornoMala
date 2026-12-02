@@ -52,7 +52,7 @@ The [naturally written text evaluation](NATURAL_TEXT_EVALUATION.md) screened the
 
 The [EComReviews-BD audit](ECOMREVIEWS_AUDIT.md) completed in Colab at `aad6bb9`. The reported workbook checksum matches the release, and the audit retained 5,762 Bengali-only reviews (57,217 targets) and 1,673 mixed-script reviews (20,637 targets). One eligible BanglaTLit overlap was excluded. The [aggregate JSON](evidence/ecomreviews-audit.json) records the fingerprints. Manual review is pending for English-language claims about the mixed-script group.
 
-The [customer-review comparison protocol](REVIEW_COMPARISON.md) fixes the original model fingerprints, the audited Bengali-script test set, and the review-level paired analysis. Its hosted run is pending.
+The [customer-review comparison](REVIEW_COMPARISON.md) completed at `bc1e878`. Both model fingerprints and the frozen review fingerprint matched. Informal training raised top-three hit rate from **5.76% to 9.50%** on naturally written Bengali-script customer reviews (+3.73 percentage points, paired 95% interval +3.55 to +3.93). The totals and interval were recomputed from the 5,762 exported review records. See the [metrics](evidence/review-comparison-metrics.json) and [compressed paired counts](evidence/review-paired-counts.json.gz).
 
 ## What remains for the paper
 
@@ -79,3 +79,5 @@ Record each future run's research question, pinned revision, dataset version and
 | [dialogue-paired-counts.json.gz](evidence/dialogue-paired-counts.json.gz) | `a9e8da541ba29e2a66dcfb8a99203b793f11db3e761b587a9d145823f5edf01d` |
 | [mixsarc-audit.json](evidence/mixsarc-audit.json) | `c094ff06fd18045d298983dff67adb96dc8538a67619dbbda08ae00ceab31e47` |
 | [ecomreviews-audit.json](evidence/ecomreviews-audit.json) | `cedeb4620e3311346aa83ae5d0b42c44752c2ec77fc346e78ebee18fd7604f7a` |
+| [review-comparison-metrics.json](evidence/review-comparison-metrics.json) | `da4c58cc6977e3ac3ba7c4c13a360664c3e9a8ffd650a10b6b4e60f5f68047c9` |
+| [review-paired-counts.json.gz](evidence/review-paired-counts.json.gz) | `4d2f8451ef77657c70e45b7bf95ba92636cc1064888ae1e73c164ec19dde508b` |
