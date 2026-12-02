@@ -2,6 +2,10 @@
 const BENGALI_WORD = /^(?=\p{Letter})(?:(?=\p{Script=Bengali})[\p{Letter}\p{Mark}]|[\u200C\u200D])+$/u;
 const SPACE = /^[ \t]+$/;
 
+export function isBanglaWord(text: string) {
+  return BENGALI_WORD.test(text.normalize("NFC"));
+}
+
 export type PredictionTicket = { revision: number; epoch: number };
 
 export class SandboxPrediction {
@@ -49,7 +53,7 @@ export class SandboxPrediction {
   commit(ticket: PredictionTicket, text: string | null, boundary: boolean) {
     if (ticket.epoch !== this.epoch || !text) return null;
     const word = text.trim().normalize("NFC");
-    if (BENGALI_WORD.test(word)) {
+    if (isBanglaWord(word)) {
       this.unfinishedWord = (this.unfinishedWord + word).normalize("NFC");
     } else if (!SPACE.test(text)) {
       this.history = [];

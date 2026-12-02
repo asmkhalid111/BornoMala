@@ -66,6 +66,8 @@ The [sandbox interaction checkpoint](WINDOWS_TYPING_TRIAL.md#sandbox-interaction
 
 The standalone desktop Rust test executable compiled but exited with Windows loader status `0xc0000139` before running the test. The live app exercised the same command successfully. Research-model export and verification, native TSF validation, and measurement of typing outcomes remain pending.
 
+The sandbox follow-up clarifies the candidate badges and adds **Clear output**. A Windows WebView2 run verified prediction after Space, Enter, numbered and clicked candidates, and the Font Shaping panel's sample insertion. It verified continued prediction after accepting a next word, the completion and correction labels, clearing during active composition, and regular Enter with prediction off. The frontend build and three session tests passed. This checkpoint still uses the bundled test fixture.
+
 ## What remains for the paper
 
 | Evidence | Present status |

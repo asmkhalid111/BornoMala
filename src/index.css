@@ -182,7 +182,8 @@ input[type="range"],
   font-size: 12px;
 }
 
-.sandbox-prediction button {
+.sandbox-prediction button,
+.sandbox-clear-output {
   padding: 4px 12px;
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
@@ -191,4 +192,15 @@ input[type="range"],
   font-family: var(--font-bangla);
   font-size: 15px;
   cursor: pointer;
+}
+
+.sandbox-clear-output {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.sandbox-clear-output:disabled {
+  color: var(--text-muted);
+  cursor: default;
 }

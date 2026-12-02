@@ -134,6 +134,7 @@ export const SHAPING_SAMPLES: ShapingSample[] = [
 interface SandboxTypingAreaProps {
   engineState: EngineState;
   committedHistory: string;
+  onClearOutput: () => void;
   candidateOrientation?: CandidateOrientation;
   candidateFontSize?: number;
   prediction?: {
@@ -237,6 +238,7 @@ const renderCandidateBadge = (kind?: CandidateKind) => {
     case "PrefixCompletion":
       return (
         <span
+          title="Finishes the word you started"
           style={{
             fontSize: "10px",
             fontWeight: "700",
@@ -249,12 +251,13 @@ const renderCandidateBadge = (kind?: CandidateKind) => {
             whiteSpace: "nowrap",
           }}
         >
-          📖 Completion
+          Word completion
         </span>
       );
     case "SpellingCorrection":
       return (
         <span
+          title="Suggests a spelling change for the current word"
           style={{
             fontSize: "10px",
             fontWeight: "700",
@@ -267,7 +270,7 @@ const renderCandidateBadge = (kind?: CandidateKind) => {
             whiteSpace: "nowrap",
           }}
         >
-          ✏️ Correction
+          Spelling correction
         </span>
       );
     case "PhoneticAlternative":
@@ -294,6 +297,7 @@ const renderCandidateBadge = (kind?: CandidateKind) => {
 export const SandboxTypingArea: React.FC<SandboxTypingAreaProps> = ({
   engineState,
   committedHistory,
+  onClearOutput,
   candidateOrientation = "horizontal",
   candidateFontSize = 14,
   prediction,
@@ -630,7 +634,7 @@ export const SandboxTypingArea: React.FC<SandboxTypingAreaProps> = ({
                 ? "Next-word suggestions are unavailable."
                 : prediction.words.length
                   ? "Next word · Tab to choose, Enter to insert"
-                  : "Finish a Bangla word with Space to try the sample model."}
+                  : "Finish a Bangla word with Space, Enter, or a candidate selection."}
             </div>
             {prediction.words.map((word, index) => (
               <button
@@ -759,7 +763,13 @@ export const SandboxTypingArea: React.FC<SandboxTypingAreaProps> = ({
                 return (
                   <button
                     key={idx}
-                    onClick={() => onSelectCandidate(idx)}
+                    onMouseDown={(event) => {
+                      if (prediction?.enabled) event.preventDefault();
+                    }}
+                    onClick={() => {
+                      if (prediction?.enabled) inputRef.current?.focus();
+                      onSelectCandidate(idx);
+                    }}
                     style={{
                       padding: candidateOrientation === "vertical" ? "8px 14px" : "6px 14px",
                       borderRadius: "6px",
@@ -801,15 +811,25 @@ export const SandboxTypingArea: React.FC<SandboxTypingAreaProps> = ({
 
       {/* Committed Text Area */}
       <div style={{ marginBottom: "16px" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "6px" }}>
-          <span style={{ fontSize: "12px", color: "var(--text-secondary)", fontWeight: "500" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", marginBottom: "6px" }}>
+          <span id="sandbox-output-label" style={{ fontSize: "12px", color: "var(--text-secondary)", fontWeight: "500" }}>
             Committed Output Text Buffer:
           </span>
-          <span style={{ fontSize: "11px", color: "var(--text-muted)" }}>
-            (Space, Enter, or selecting a candidate commits text)
-          </span>
+          <button
+            type="button"
+            className="sandbox-clear-output"
+            disabled={!committedHistory}
+            onClick={() => {
+              onClearOutput();
+              inputRef.current?.focus();
+            }}
+          >
+            Clear output
+          </button>
         </div>
         <div
+          role="region"
+          aria-labelledby="sandbox-output-label"
           style={{
             minHeight: "72px",
             padding: "12px 16px",
@@ -1395,7 +1415,10 @@ export const SandboxTypingArea: React.FC<SandboxTypingAreaProps> = ({
 
                   {onAppendCommitted && (
                     <button
-                      onClick={() => onAppendCommitted(s.word)}
+                      onClick={() => {
+                        if (prediction?.enabled) inputRef.current?.focus();
+                        onAppendCommitted(s.word);
+                      }}
                       style={{
                         padding: "3px 8px",
                         fontSize: "10px",

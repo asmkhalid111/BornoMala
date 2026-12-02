@@ -40,6 +40,8 @@ The experiment starts off each session. In the standalone desktop sandbox, enabl
 
 The suggestion row uses existing theme colors, Bangla type, and visible focus styling. It wraps across available space. Composition keeps the existing candidate shortcuts. The fixture lookups run in a separate Tauri command using at most two in-memory words. Enabling the experiment clears and pauses the text-bearing Event Inspector stream for typing events. The committed output stays visible in the sandbox for inspection.
 
+While composing, the candidate panel labels **Word completion** and **Spelling correction** using the engine's candidate types. With the experiment on, Space, Enter, and choosing a candidate can trigger a prediction for a committed Bangla word. Enter and candidate selection add a space to that sandbox word. The Font Shaping panel's **+ Insert** button can also start prediction when the typing field has no active composition. **Clear output** empties the committed buffer and resets prediction context while preserving active composition. An in-flight commit from before a clear cannot refill the output.
+
 ~~~powershell
 npm ci
 npm run build

@@ -6,7 +6,7 @@ import { VirtualKeyboard } from "./components/VirtualKeyboard";
 import { DeterministicTestRunner } from "./components/DeterministicTestRunner";
 import { EventInspector } from "./components/EventInspector";
 import { SettingsDrawer } from "./components/SettingsDrawer";
-import { SandboxPrediction, type PredictionTicket } from "./sandboxPrediction";
+import { isBanglaWord, SandboxPrediction, type PredictionTicket } from "./sandboxPrediction";
 import {
   EngineState,
   EngineStatus,
@@ -64,6 +64,7 @@ export function App() {
   } | null>(null);
   const [predictionUnavailable, setPredictionUnavailable] = useState(false);
   const predictionCommits = useRef<Promise<void>>(Promise.resolve());
+  const outputRevision = useRef(0);
 
   const invalidatePrediction = useCallback(() => {
     prediction.invalidate(true);
@@ -206,13 +207,23 @@ export function App() {
     }
 
     const t0 = performance.now();
+    const revision = outputRevision.current;
     const resetsContext = PREDICTION_CONTEXT_RESET_EVENTS.has(event.type);
     const recordInspector = !prediction.isEnabled();
     const ticket = recordInspector ? null : prediction.begin(resetsContext);
     if (!recordInspector) setPredictionResult(null);
 
     try {
-      const response = invoke<ProcessResult>("send_engine_event", { event });
+      const response = invoke<ProcessResult>("send_engine_event", { event }).then((result) => {
+        const text = result.committed_text;
+        const explicitCommit = event.type === "Commit" || event.type === "SelectCandidate";
+        if (ticket && prediction.isEnabled() && explicitCommit && text && isBanglaWord(text)
+          && !result.state.preedit && !result.state.is_composing
+          && result.state.mode !== "EnglishPassthrough") {
+          return { ...result, committed_text: text + " " };
+        }
+        return result;
+      });
       if (ticket && !resetsContext) {
         // Apply committed words in input order. Lookups run independently.
         predictionCommits.current = predictionCommits.current.then(async () => {
@@ -229,7 +240,7 @@ export function App() {
       const elapsed = performance.now() - t0;
 
       setEngineState(result.state);
-      if (result.committed_text) {
+      if (result.committed_text && revision === outputRevision.current) {
         setCommittedHistory((prev) => prev + result.committed_text);
       }
       setIpcError(null);
@@ -358,8 +369,22 @@ export function App() {
   }, [handleReset, dispatchEvent]);
 
   const handleAppendCommitted = useCallback((text: string) => {
+    const ticket = prediction.begin(true);
+    setPredictionResult(null);
+    const history = ticket && !engineState.is_composing && engineState.mode !== "EnglishPassthrough"
+      ? prediction.commit(ticket, text, true)
+      : null;
+    setCommittedHistory((prev) => {
+      const separator = prev && !/\s$/.test(prev) ? " " : "";
+      return prev + separator + text + (history ? " " : "");
+    });
+    if (ticket && history) void requestPrediction(ticket, history);
+  }, [engineState.is_composing, engineState.mode, prediction, requestPrediction]);
+
+  const handleClearOutput = useCallback(() => {
+    outputRevision.current++;
+    setCommittedHistory("");
     invalidatePrediction();
-    setCommittedHistory((prev) => (prev ? `${prev} ${text}` : text));
   }, [invalidatePrediction]);
 
   const handleRunDeterministicTest = useCallback(async (): Promise<DeterministicTestResult> => {
@@ -459,6 +484,7 @@ export function App() {
       <SandboxTypingArea
         engineState={engineState}
         committedHistory={committedHistory}
+        onClearOutput={handleClearOutput}
         candidateOrientation={config?.candidate_orientation}
         candidateFontSize={config?.candidate_font_size}
         prediction={inTauri ? {
