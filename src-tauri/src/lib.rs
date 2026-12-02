@@ -2,13 +2,19 @@ pub mod config_store;
 
 use std::path::PathBuf;
 use std::sync::atomic::AtomicBool;
-use std::sync::Mutex;
+use std::sync::{Mutex, OnceLock};
 use tauri::{Manager, State};
+use bornomala_core::prediction::NextWordModel;
 use bornomala_core::{BornoConfig, BornoEngine, EngineEvent, EngineStatus, ProcessResult};
 use serde::{Deserialize, Serialize};
 
 /// Authoritative root third-party notices and licensing acknowledgements embedded at compile time.
 const THIRD_PARTY_NOTICES: &str = include_str!("../../THIRD-PARTY-NOTICES.md");
+
+// The sandbox trial uses an authored fixture until the research model is cleared for use.
+const PREDICTION_FIXTURE: &[u8] =
+    include_bytes!("../../crates/bornomala-core/tests/fixtures/next-word-fixture.json");
+static SANDBOX_PREDICTOR: OnceLock<Result<NextWordModel, std::io::Error>> = OnceLock::new();
 
 pub struct AppState {
     pub engine: Mutex<BornoEngine>,
@@ -70,6 +76,23 @@ fn send_engine_event(event: EngineEvent, state: State<'_, AppState>) -> Result<P
     let mut engine = state.engine.lock().map_err(|e| e.to_string())?;
     let result = engine.process_event(event);
     Ok(result)
+}
+
+#[tauri::command]
+async fn suggest_sandbox_next_words(history: Vec<String>) -> Result<Vec<String>, String> {
+    if !(1..=2).contains(&history.len()) {
+        return Ok(Vec::new());
+    }
+    tauri::async_runtime::spawn_blocking(move || {
+        let model = SANDBOX_PREDICTOR
+            .get_or_init(|| NextWordModel::from_reader(PREDICTION_FIXTURE))
+            .as_ref()
+            .map_err(|_| "Sandbox prediction is unavailable.".to_string())?;
+        let words: Vec<_> = history.iter().map(String::as_str).collect();
+        Ok(model.suggest(&words).to_vec())
+    })
+    .await
+    .map_err(|_| "Sandbox prediction is unavailable.".to_string())?
 }
 
 #[tauri::command]
@@ -456,6 +479,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             get_engine_status,
             send_engine_event,
+            suggest_sandbox_next_words,
             reset_engine,
             run_deterministic_test,
             get_layout_definition,
@@ -480,6 +504,19 @@ pub fn run() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn sandbox_predictions_use_the_bundled_model() {
+        let words = tauri::async_runtime::block_on(suggest_sandbox_next_words(vec![
+            "<s>".to_string(),
+            "আমি".to_string(),
+        ]))
+        .unwrap();
+        assert_eq!(words, ["কাল", "আজ", "আমি"]);
+
+        let empty = tauri::async_runtime::block_on(suggest_sandbox_next_words(Vec::new()));
+        assert!(empty.unwrap().is_empty());
+    }
 
     #[test]
     fn test_get_third_party_notices_returns_embedded_root_notice() {

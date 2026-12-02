@@ -1,6 +1,6 @@
 # M10 Windows typing trial
 
-Recorded 2026-12-02 (Asia/Dhaka). **Status: predictor fixture checkpoint implemented.** Sandbox integration, timing, and typing outcomes are pending.
+Recorded 2026-12-02 (Asia/Dhaka). **Status: sandbox fixture integration implemented.** Research-model timing and typing outcomes are pending.
 
 ## Research question
 
@@ -32,6 +32,19 @@ To reproduce the exported fixture:
 ~~~powershell
 $fixture = 'crates/bornomala-core/tests/fixtures/next-word-fixture'
 python scripts/m10/export_windows_predictor.py --arpa "$fixture.arpa" --training-text "$fixture.txt" --output "$fixture.json"
+~~~
+
+## Sandbox interaction checkpoint
+
+The experiment starts off each session. In the standalone desktop sandbox, enable **Experimental next-word suggestions**, select Phonetic mode, focus the typing field, and type `ami` followed by Space. The fixture should offer `কাল`, `আজ`, and `আমি` in that order. Press Tab to focus the first suggestion and Enter to insert it, or click a suggestion. Selection appends the word and a space to the committed output and returns focus to the typing field. Escape dismisses the suggestions. Input, caret movement, edits, mode changes, reset, and leaving the typing controls invalidate outstanding suggestions.
+
+The suggestion row uses existing theme colors, Bangla type, and visible focus styling. It wraps across available space. Composition keeps the existing candidate shortcuts. The fixture lookups run in a separate Tauri command using at most two in-memory words. Enabling the experiment clears and pauses the text-bearing Event Inspector stream for typing events. The committed output stays visible in the sandbox for inspection.
+
+~~~powershell
+npm ci
+npm run build
+node --test src/sandboxPrediction.test.mjs
+cargo test --locked -p bornomala-desktop --lib sandbox_predictions_use_the_bundled_model
 ~~~
 
 ## Typing pilot

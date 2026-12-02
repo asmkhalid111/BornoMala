@@ -58,9 +58,13 @@ The [customer-review comparison](REVIEW_COMPARISON.md) completed at `bc1e878`. B
 
 The [Windows typing protocol](WINDOWS_TYPING_TRIAL.md) records the implementation checkpoints, model fingerprint, control and treatment, and provisional engineering thresholds.
 
-The first predictor checkpoint exports top-three rankings from the Python evaluator into an offline Rust lookup. The original Bangla test fixture matched the evaluator's exact ordering across 91 contexts under Python 3.14.10. Three targeted Rust tests passed on Windows with Rust 1.100.0 (GNU) and GCC 16.2.0, covering ordered predictions, shorter-context backoff, unknown words, and model validation. The [checkpoint commands](WINDOWS_TYPING_TRIAL.md#predictor-fixture-checkpoint) reproduce these checks. Interactive sandbox wiring, research-model verification, native TSF validation, and measured typing outcomes are pending.
+The first predictor checkpoint exports top-three rankings from the Python evaluator into an offline Rust lookup. The original Bangla test fixture matched the evaluator's exact ordering across 91 contexts under Python 3.14.10. Three targeted Rust tests passed on Windows with Rust 1.100.0 (GNU) and GCC 16.2.0, covering ordered predictions, shorter-context backoff, unknown words, and model validation. The [checkpoint commands](WINDOWS_TYPING_TRIAL.md#predictor-fixture-checkpoint) reproduce these checks.
 
 The Windows core release suite passed all 268 tests when run serially with `cargo +1.100.0-x86_64-pc-windows-gnu test --locked -p bornomala-core --release -- --test-threads=1`. The first parallel release run exceeded two existing dictionary timing gates. Both passed in the serial run. These regressions exercise the core and its existing dictionary benchmarks. The Windows predictor's end-to-end latency still needs measurement in the sandbox.
+
+The [sandbox interaction checkpoint](WINDOWS_TYPING_TRIAL.md#sandbox-interaction-checkpoint) built on Windows with Rust 1.100.0 (GNU) using `cargo build --offline --locked -p bornomala-desktop --features tauri/custom-protocol` and a short target directory path for `windres`. A live WebView2 smoke test exercised the bundled predictor through Tauri IPC. It verified opt-in, the exact ordered suggestions after `ami` and Space, Tab and Enter selection, typing-field focus restoration, caret dismissal, and switching the feature off. `npm run build` and all three session tests passed. A Chrome test with simulated IPC additionally exercised pointer selection, Escape, reset, a delayed stale reply, and model failure.
+
+The standalone desktop Rust test executable compiled but exited with Windows loader status `0xc0000139` before running the test. The live app exercised the same command successfully. Research-model export and verification, native TSF validation, and measurement of typing outcomes remain pending.
 
 ## What remains for the paper
 

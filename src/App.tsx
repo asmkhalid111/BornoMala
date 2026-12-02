@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { Header } from "./components/Header";
 import { SandboxTypingArea } from "./components/SandboxTypingArea";
@@ -6,6 +6,7 @@ import { VirtualKeyboard } from "./components/VirtualKeyboard";
 import { DeterministicTestRunner } from "./components/DeterministicTestRunner";
 import { EventInspector } from "./components/EventInspector";
 import { SettingsDrawer } from "./components/SettingsDrawer";
+import { SandboxPrediction, type PredictionTicket } from "./sandboxPrediction";
 import {
   EngineState,
   EngineStatus,
@@ -20,6 +21,11 @@ import {
   ConfigResponse,
   PersistenceStatus,
 } from "./types";
+
+const PREDICTION_CONTEXT_RESET_EVENTS = new Set<EngineEvent["type"]>([
+  "Backspace", "Delete", "Cancel", "Reset", "SwitchMode", "InputString",
+  "MoveCursorLeft", "MoveCursorRight", "SetCursor",
+]);
 
 export function App() {
   const [status, setStatus] = useState<EngineStatus | null>(null);
@@ -50,6 +56,60 @@ export function App() {
   });
   const [committedHistory, setCommittedHistory] = useState("");
   const [logs, setLogs] = useState<EventLogItem[]>([]);
+  const [prediction] = useState(() => new SandboxPrediction());
+  const [predictionEnabled, setPredictionEnabled] = useState(false);
+  const [predictionResult, setPredictionResult] = useState<{
+    ticket: PredictionTicket;
+    words: string[];
+  } | null>(null);
+  const [predictionUnavailable, setPredictionUnavailable] = useState(false);
+  const predictionCommits = useRef<Promise<void>>(Promise.resolve());
+
+  const invalidatePrediction = useCallback(() => {
+    prediction.invalidate(true);
+    setPredictionResult(null);
+  }, [prediction]);
+
+  const setPredictionFocus = useCallback((focused: boolean) => {
+    prediction.setFocused(focused);
+    if (!focused) setPredictionResult(null);
+  }, [prediction]);
+
+  useEffect(() => {
+    window.addEventListener("blur", invalidatePrediction);
+    return () => window.removeEventListener("blur", invalidatePrediction);
+  }, [invalidatePrediction]);
+
+  const requestPrediction = useCallback(async (ticket: PredictionTicket, history: string[]) => {
+    try {
+      const words = await invoke<string[]>("suggest_sandbox_next_words", { history });
+      if (prediction.isCurrent(ticket)) {
+        setPredictionUnavailable(false);
+        setPredictionResult({ ticket, words });
+      }
+    } catch {
+      if (prediction.isCurrent(ticket)) setPredictionUnavailable(true);
+    }
+  }, [prediction]);
+
+  const togglePrediction = (enabled: boolean) => {
+    prediction.setEnabled(enabled);
+    setPredictionEnabled(enabled);
+    setPredictionResult(null);
+    setPredictionUnavailable(false);
+    if (enabled) setLogs([]);
+  };
+
+  const selectPrediction = (index: number) => {
+    const word = predictionResult?.words[index];
+    if (!predictionResult || !word) return false;
+    const next = prediction.accept(predictionResult.ticket, word);
+    if (!next) return false;
+    setPredictionResult(null);
+    setCommittedHistory((prev) => prev + word + " ");
+    void requestPrediction(next.ticket, next.history);
+    return true;
+  };
 
   // Virtual keyboard interactive states
   const [activePhysicalKey, setActivePhysicalKey] = useState<PhysicalKey | null>(null);
@@ -146,8 +206,26 @@ export function App() {
     }
 
     const t0 = performance.now();
+    const resetsContext = PREDICTION_CONTEXT_RESET_EVENTS.has(event.type);
+    const recordInspector = !prediction.isEnabled();
+    const ticket = recordInspector ? null : prediction.begin(resetsContext);
+    if (!recordInspector) setPredictionResult(null);
+
     try {
-      const result = await invoke<ProcessResult>("send_engine_event", { event });
+      const response = invoke<ProcessResult>("send_engine_event", { event });
+      if (ticket && !resetsContext) {
+        // Apply committed words in input order. Lookups run independently.
+        predictionCommits.current = predictionCommits.current.then(async () => {
+          const result = await response.catch(() => null);
+          if (!result || result.state.mode === "EnglishPassthrough") return;
+          const text = result.committed_text;
+          const boundary = !result.state.preedit && !result.state.is_composing
+            && /[ \t]$/.test(text ?? "");
+          const history = prediction.commit(ticket, text, boundary);
+          if (history) void requestPrediction(ticket, history);
+        });
+      }
+      const result = await response;
       const elapsed = performance.now() - t0;
 
       setEngineState(result.state);
@@ -156,25 +234,26 @@ export function App() {
       }
       setIpcError(null);
 
-      const logItem: EventLogItem = {
-        id: Math.random().toString(36).substring(2, 9),
-        time: new Date().toLocaleTimeString(),
-        action: label,
-        rawBuffer: result.state.raw_buffer,
-        preedit: result.state.preedit,
-        cursorPos: result.state.cursor_pos,
-        committed: result.committed_text,
-        cancelled: result.cancelled,
-        latencyMs: elapsed,
-      };
-
-      setLogs((prev) => [logItem, ...prev.slice(0, 24)]);
+      if (recordInspector && !prediction.isEnabled()) {
+        const logItem: EventLogItem = {
+          id: Math.random().toString(36).substring(2, 9),
+          time: new Date().toLocaleTimeString(),
+          action: label,
+          rawBuffer: result.state.raw_buffer,
+          preedit: result.state.preedit,
+          cursorPos: result.state.cursor_pos,
+          committed: result.committed_text,
+          cancelled: result.cancelled,
+          latencyMs: elapsed,
+        };
+        setLogs((prev) => [logItem, ...prev.slice(0, 24)]);
+      }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
       console.error("Failed to send engine event:", err);
       setIpcError(`Event Error: ${msg}`);
     }
-  }, [inTauri]);
+  }, [inTauri, prediction, requestPrediction]);
 
   const handleSendKey = useCallback((key: PhysicalKey, modifiers: Modifiers) => {
     setActivePhysicalKey(key);
@@ -207,6 +286,7 @@ export function App() {
 
   const handleReset = useCallback(async () => {
     if (!inTauri) return;
+    invalidatePrediction();
     const t0 = performance.now();
     try {
       const result = await invoke<ProcessResult>("reset_engine");
@@ -233,7 +313,7 @@ export function App() {
       console.error("Failed to reset engine:", err);
       setIpcError(`Reset Error: ${msg}`);
     }
-  }, [inTauri]);
+  }, [inTauri, invalidatePrediction]);
 
   const handleNextCandidate = useCallback(() => {
     dispatchEvent({ type: "NextCandidate" }, "NextCandidate");
@@ -278,19 +358,21 @@ export function App() {
   }, [handleReset, dispatchEvent]);
 
   const handleAppendCommitted = useCallback((text: string) => {
+    invalidatePrediction();
     setCommittedHistory((prev) => (prev ? `${prev} ${text}` : text));
-  }, []);
+  }, [invalidatePrediction]);
 
   const handleRunDeterministicTest = useCallback(async (): Promise<DeterministicTestResult> => {
     if (!inTauri) {
       throw new Error("Cannot run test in external browser: Native Tauri bridge not detected.");
     }
+    invalidatePrediction();
     const res = await invoke<DeterministicTestResult>("run_deterministic_test");
     const freshStatus = await invoke<EngineStatus>("get_engine_status");
     setStatus(freshStatus);
     setIpcError(null);
     return res;
-  }, [inTauri]);
+  }, [inTauri, invalidatePrediction]);
 
   return (
     <div style={{ maxWidth: "1050px", margin: "0 auto", padding: "24px 20px" }}>
@@ -379,6 +461,15 @@ export function App() {
         committedHistory={committedHistory}
         candidateOrientation={config?.candidate_orientation}
         candidateFontSize={config?.candidate_font_size}
+        prediction={inTauri ? {
+          enabled: predictionEnabled,
+          unavailable: predictionUnavailable,
+          words: predictionResult?.words ?? [],
+          onToggle: togglePrediction,
+          onFocus: setPredictionFocus,
+          onInvalidate: invalidatePrediction,
+          onSelect: selectPrediction,
+        } : undefined}
         onSendChar={handleSendChar}
         onBackspace={handleBackspace}
         onDelete={handleDelete}

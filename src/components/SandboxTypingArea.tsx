@@ -136,6 +136,15 @@ interface SandboxTypingAreaProps {
   committedHistory: string;
   candidateOrientation?: CandidateOrientation;
   candidateFontSize?: number;
+  prediction?: {
+    enabled: boolean;
+    unavailable: boolean;
+    words: string[];
+    onToggle: (enabled: boolean) => void;
+    onFocus: (focused: boolean) => void;
+    onInvalidate: () => void;
+    onSelect: (index: number) => boolean;
+  };
   onSendChar: (c: string) => void;
   onBackspace: () => void;
   onDelete: () => void;
@@ -287,6 +296,7 @@ export const SandboxTypingArea: React.FC<SandboxTypingAreaProps> = ({
   committedHistory,
   candidateOrientation = "horizontal",
   candidateFontSize = 14,
+  prediction,
   onSendChar,
   onBackspace,
   onDelete,
@@ -314,6 +324,10 @@ export const SandboxTypingArea: React.FC<SandboxTypingAreaProps> = ({
   }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)
+      && !engineState.is_composing) {
+      prediction?.onInvalidate();
+    }
     // 1-9 direct selection only when multiple selectable candidates exist during composition
     if (
       engineState.is_composing &&
@@ -548,7 +562,23 @@ export const SandboxTypingArea: React.FC<SandboxTypingAreaProps> = ({
       </div>
 
       {/* Main interactive keystroke input */}
-      <div style={{ marginBottom: "20px" }}>
+      <div
+        style={{ marginBottom: "20px" }}
+        onFocus={() => prediction?.onFocus(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) prediction?.onFocus(false);
+        }}
+      >
+        {prediction && (
+          <label className="sandbox-prediction-toggle">
+            <input
+              type="checkbox"
+              checked={prediction.enabled}
+              onChange={(e) => prediction.onToggle(e.currentTarget.checked)}
+            />
+            Experimental next-word suggestions
+          </label>
+        )}
         <label
           htmlFor="sandbox-keystroke-input"
           style={{
@@ -566,6 +596,7 @@ export const SandboxTypingArea: React.FC<SandboxTypingAreaProps> = ({
             ref={inputRef}
             type="text"
             onKeyDown={handleKeyDown}
+            onPointerDown={prediction?.onInvalidate}
             placeholder="Click here and type phonetically (e.g. 'ka', 'ami', 'kor')..."
             style={{
               width: "100%",
@@ -592,6 +623,36 @@ export const SandboxTypingArea: React.FC<SandboxTypingAreaProps> = ({
             onChange={() => {}} // Controlled by onKeyDown to simulate native IME keystroke capture
           />
         </div>
+        {prediction?.enabled && (
+          <div className="sandbox-prediction" aria-label="Next-word suggestions" role="group">
+            <div role="status" className="sandbox-prediction-status">
+              {prediction.unavailable
+                ? "Next-word suggestions are unavailable."
+                : prediction.words.length
+                  ? "Next word · Tab to choose, Enter to insert"
+                  : "Finish a Bangla word with Space to try the sample model."}
+            </div>
+            {prediction.words.map((word, index) => (
+              <button
+                type="button"
+                lang="bn"
+                key={word}
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => {
+                  if (prediction.onSelect(index)) inputRef.current?.focus();
+                }}
+                onKeyDown={(event) => {
+                  if (event.key !== "Escape") return;
+                  event.preventDefault();
+                  inputRef.current?.focus();
+                  prediction.onInvalidate();
+                }}
+              >
+                {word}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Real-time Preedit and Candidate Display */}
