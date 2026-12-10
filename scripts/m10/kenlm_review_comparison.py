@@ -36,8 +36,7 @@ def verify_model(name, built, previous):
     for key in ("training_sha256", "arpa_sha256", "training_tokens", "vocabulary_size"):
         if built[key] != previous[key]:
             raise ValueError(
-                f"Rebuilt {name} differs on {key}: {built[key]} != {previous[key]}. "
-                "The review benchmark has not been scored."
+                f"Rebuilt {name} differs on {key}: {built[key]} != {previous[key]}."
             )
 
 

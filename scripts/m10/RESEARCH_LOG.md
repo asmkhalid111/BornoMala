@@ -89,6 +89,8 @@ When work resumes, freeze separate development and evaluation examples of everyd
 
 Use the [Windows trial protocol](WINDOWS_TYPING_TRIAL.md) for the model export and typing study. After reviewing corpus terms, verify the exported model's ranked outputs against the evaluator, then measure keystrokes, completion time, and latency in the sandbox. Compare context-aware ranking and personalization in later experiments against these baselines.
 
+The [everyday Bangla pilot](EVERYDAY_BANGLA_PILOT.md) freezes eight development messages and 40 evaluation messages (286 targets). The cases are original, AI-authored examples based on the Bangla prompts. The notebook and benchmark checks are ready. Hosted Colab scoring and the naturalness review are pending.
+
 ## What remains for the paper
 
 | Evidence | Present status |

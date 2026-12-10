@@ -1,0 +1,282 @@
+[
+  {
+    "id": "dev-1",
+    "split": "development",
+    "text": "আমি আজ এখন তোমাকে একটা কথা বলব"
+  },
+  {
+    "id": "dev-2",
+    "split": "development",
+    "text": "তোরা আগে খেতে বস আমি একটু পরে আসছি"
+  },
+  {
+    "id": "dev-3",
+    "split": "development",
+    "text": "এখন কথা বলতে পারব না পরে ধরছি"
+  },
+  {
+    "id": "dev-4",
+    "split": "development",
+    "text": "আজ বাজারের বইটা নিয়ে এসেছ কি"
+  },
+  {
+    "id": "dev-5",
+    "split": "development",
+    "text": "তুমি পৌঁছে গেলে আমাকে একবার জানিও"
+  },
+  {
+    "id": "dev-6",
+    "split": "development",
+    "text": "বিকালে ফেরার আগে একটু খবর দিস"
+  },
+  {
+    "id": "dev-7",
+    "split": "development",
+    "text": "আমার মনে হয় কাজটা কাল শেষ হবে"
+  },
+  {
+    "id": "dev-8",
+    "split": "development",
+    "text": "কেমন আছিস কয়েক দিন হলো কথা হয় না"
+  },
+  {
+    "id": "eval-01",
+    "split": "evaluation",
+    "prompt": "A01",
+    "text": "আমি একটু দেরি করে আসব তুমি আগে চলে যেও"
+  },
+  {
+    "id": "eval-02",
+    "split": "evaluation",
+    "prompt": "A01",
+    "text": "রিকশা পাচ্ছি না তাই পৌঁছাতে আরেকটু সময় লাগবে"
+  },
+  {
+    "id": "eval-03",
+    "split": "evaluation",
+    "prompt": "A02",
+    "text": "ফেরার পথে চাল কিনব আর কিছু আনতে হবে কি"
+  },
+  {
+    "id": "eval-04",
+    "split": "evaluation",
+    "prompt": "A02",
+    "text": "দোকানে ঢুকছি বাসায় ডিম আছে তো"
+  },
+  {
+    "id": "eval-05",
+    "split": "evaluation",
+    "prompt": "A03",
+    "text": "আমার অংশটা শেষ এবার পরের কাজটা কে করবে"
+  },
+  {
+    "id": "eval-06",
+    "split": "evaluation",
+    "prompt": "A03",
+    "text": "আমি হিসাবটা মিলিয়ে দিয়েছি বাকি তালিকাটা তুমি দেখবে"
+  },
+  {
+    "id": "eval-07",
+    "split": "evaluation",
+    "prompt": "A04",
+    "text": "বাইরে বৃষ্টি নামছে বের হলে ছাতাটা নিয়ে যেও"
+  },
+  {
+    "id": "eval-08",
+    "split": "evaluation",
+    "prompt": "A04",
+    "text": "রাস্তায় পানি জমেছে একটু পর বের হলে ভালো হয়"
+  },
+  {
+    "id": "eval-09",
+    "split": "evaluation",
+    "prompt": "A05",
+    "text": "তুই যে ছবিটা তুললি সেটা আমাকে পাঠাস"
+  },
+  {
+    "id": "eval-10",
+    "split": "evaluation",
+    "prompt": "A05",
+    "text": "আজকের ছবিগুলো সময় পেলে একসঙ্গে পাঠিয়ে দিস"
+  },
+  {
+    "id": "eval-11",
+    "split": "evaluation",
+    "prompt": "A06",
+    "text": "তোমার বইটা ফেরত দেব কাল কোথায় দেখা হবে"
+  },
+  {
+    "id": "eval-12",
+    "split": "evaluation",
+    "prompt": "A06",
+    "text": "বইটা আমার ব্যাগে আছে কখন নিলে তোমার সুবিধা হবে"
+  },
+  {
+    "id": "eval-13",
+    "split": "evaluation",
+    "prompt": "A07",
+    "text": "আজকের আলোচনাটা সন্ধ্যার পরে করা যাবে কি"
+  },
+  {
+    "id": "eval-14",
+    "split": "evaluation",
+    "prompt": "A07",
+    "text": "বিকেলে আমার কাজ আছে আমরা কি পরে বসতে পারি"
+  },
+  {
+    "id": "eval-15",
+    "split": "evaluation",
+    "prompt": "A08",
+    "text": "বাস থেকে নেমেছি সামনে চায়ের দোকানটা দেখতে পাচ্ছি"
+  },
+  {
+    "id": "eval-16",
+    "split": "evaluation",
+    "prompt": "A08",
+    "text": "আমি রাস্তার ওপারে দাঁড়িয়ে আছি তুই এদিকে আয়"
+  },
+  {
+    "id": "eval-17",
+    "split": "evaluation",
+    "prompt": "A09",
+    "text": "আজ স্যার শেষের অনুশীলনটা বাড়িতে করে আনতে বলেছেন"
+  },
+  {
+    "id": "eval-18",
+    "split": "evaluation",
+    "prompt": "A09",
+    "text": "তুই আজ আসিসনি বলে জানাচ্ছি পরের পাতাটা দেখে নিস"
+  },
+  {
+    "id": "eval-19",
+    "split": "evaluation",
+    "prompt": "A10",
+    "text": "এসে ঘণ্টা বাজিয়ো না আমাকে ফোন দিলেই দরজা খুলব"
+  },
+  {
+    "id": "eval-20",
+    "split": "evaluation",
+    "prompt": "A10",
+    "text": "দরজায় এসে একবার ডাক দিও ভেতরে সবাই ঘুমাচ্ছে"
+  },
+  {
+    "id": "eval-21",
+    "split": "evaluation",
+    "prompt": "B01",
+    "text": "আজ আর বের হতে পারব না শুক্রবার গেলে কেমন হয়"
+  },
+  {
+    "id": "eval-22",
+    "split": "evaluation",
+    "prompt": "B01",
+    "text": "আমার আজ শরীরটা ভালো লাগছে না অন্য দিন যাই"
+  },
+  {
+    "id": "eval-23",
+    "split": "evaluation",
+    "prompt": "B02",
+    "text": "বাসায় তেল ফুরিয়ে গেছে আসার সময় একটু নিয়ে এসো"
+  },
+  {
+    "id": "eval-24",
+    "split": "evaluation",
+    "prompt": "B02",
+    "text": "দোকানে গেলে সাবান নিয়ে আসিস আলমারিতে আর নেই"
+  },
+  {
+    "id": "eval-25",
+    "split": "evaluation",
+    "prompt": "B03",
+    "text": "জমা দেওয়ার আগে হিসাবটা দেখে ভুল থাকলে জানিও"
+  },
+  {
+    "id": "eval-26",
+    "split": "evaluation",
+    "prompt": "B03",
+    "text": "সন্ধ্যার মধ্যে লেখাটা পড়ে মতামত দিলে সুবিধা হয়"
+  },
+  {
+    "id": "eval-27",
+    "split": "evaluation",
+    "prompt": "B04",
+    "text": "আমার ছাতাটা কি বারান্দায় দেখেছ আমি খুঁজে পাচ্ছি না"
+  },
+  {
+    "id": "eval-28",
+    "split": "evaluation",
+    "prompt": "B04",
+    "text": "বের হব ছাতাটা কোথায় রেখেছি মনে করতে পারছ"
+  },
+  {
+    "id": "eval-29",
+    "split": "evaluation",
+    "prompt": "B05",
+    "text": "তোমার পাঠানো নথিটা খুলছে না আবার পাঠাতে পারবে"
+  },
+  {
+    "id": "eval-30",
+    "split": "evaluation",
+    "prompt": "B05",
+    "text": "ওই লেখাটা আমার কাছে খালি দেখাচ্ছে আরেকবার পাঠাও"
+  },
+  {
+    "id": "eval-31",
+    "split": "evaluation",
+    "prompt": "B06",
+    "text": "তোর ব্যাগটা আমার কাছে আছে কীভাবে ফেরত দেব"
+  },
+  {
+    "id": "eval-32",
+    "split": "evaluation",
+    "prompt": "B06",
+    "text": "বিকেলে তোর জিনিসগুলো নিয়ে আসব কোথায় থাকবি"
+  },
+  {
+    "id": "eval-33",
+    "split": "evaluation",
+    "prompt": "B07",
+    "text": "কাল দুপুরে বসলে তোমার সময় হবে কি"
+  },
+  {
+    "id": "eval-34",
+    "split": "evaluation",
+    "prompt": "B07",
+    "text": "আগামীকালের আলোচনার জন্য তুই কখন ফাঁকা থাকবি"
+  },
+  {
+    "id": "eval-35",
+    "split": "evaluation",
+    "prompt": "B08",
+    "text": "আমি সিঁড়ির কাছে বসে আছি তুমি কোন দিকে"
+  },
+  {
+    "id": "eval-36",
+    "split": "evaluation",
+    "prompt": "B08",
+    "text": "জায়গায় পৌঁছে গেছি সামনের গেটের পাশে অপেক্ষা করছি"
+  },
+  {
+    "id": "eval-37",
+    "split": "evaluation",
+    "prompt": "B09",
+    "text": "গত ক্লাসের নোটটা আজ রাতের মধ্যে পাঠাতে পারবি"
+  },
+  {
+    "id": "eval-38",
+    "split": "evaluation",
+    "prompt": "B09",
+    "text": "তোর কাছে অনুশীলনের পাতাটা থাকলে কখন দিতে পারবি"
+  },
+  {
+    "id": "eval-39",
+    "split": "evaluation",
+    "prompt": "B10",
+    "text": "আমার কাজ শেষ হয়ে গেছে তোকে আর আসতে হবে না"
+  },
+  {
+    "id": "eval-40",
+    "split": "evaluation",
+    "prompt": "B10",
+    "text": "ঘরটা গুছিয়ে ফেলেছি তুমি চাইলে সরাসরি বাড়ি যাও"
+  }
+]

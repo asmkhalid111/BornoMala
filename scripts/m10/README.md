@@ -4,6 +4,8 @@ The [M10 research log](RESEARCH_LOG.md) indexes every recorded Colab run, its pi
 
 Start with the [current checkpoint and resumption criteria](RESEARCH_LOG.md#m10-checkpoint-and-resumption). The [Windows typing protocol](WINDOWS_TYPING_TRIAL.md#sandbox-interaction-checkpoint) describes how to try the experimental suggestion row.
 
+For the next model comparison, use the [everyday Bangla pilot](EVERYDAY_BANGLA_PILOT.md).
+
 ## CPU baseline smoke test
 
 This smoke test verifies the GitHub-to-Colab handoff and deterministic metrics. The committed fixture contains original examples with fixed train and test splits. Its scores describe the fixture alone.
