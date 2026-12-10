@@ -4,13 +4,13 @@ The [customer-review experiment](REVIEW_ABSTENTION.md#hosted-colab-result) found
 
 ## Prepare the private CSV
 
-1. Open [the Bangla writing prompts](BENCHMARK_WRITING_PROMPTS.md#পরিস্থিতি-a) and the [blank CSV template](written_message_template.csv).
+1. Open [the Bangla writing prompts](BENCHMARK_WRITING_PROMPTS.md) and the [blank CSV template](written_message_template.csv).
 2. Keep the headers and the writer code `W001` for the project owner's pilot. Add one original reply in `message_text` for each prompt you choose. Use the kind of Bangla you would actually type, with at least three words where natural. Use invented details and leave unused rows blank. Write the replies before viewing any model outputs. Keep old chats and AI-generated replies out of the CSV.
 3. Export the completed sheet as UTF-8 CSV. Keep it private. The [collection protocol](BENCHMARK_COLLECTION.md) covers consent, approved hosted processing, and the seven-column export for later work with additional writers.
 
 ## Run and read the results
 
-1. Open the [Colab notebook from GitHub](https://colab.research.google.com/github/asmkhalid111/BornoMala/blob/research/m10-contextual-prediction/scripts/m10/colab_kenlm_written_message_abstention.ipynb#scrollTo=written-message-run) on a CPU runtime. For a repeatable run, set `REVISION` to the full SHA of the version you intend to evaluate.
+1. Open the [Colab notebook from GitHub](https://colab.research.google.com/github/asmkhalid111/BornoMala/blob/research/m10-contextual-prediction/scripts/m10/colab_kenlm_written_message_abstention.ipynb#scrollTo=written-run) on a CPU runtime. For a repeatable run, set `REVISION` to the full SHA of the version you intend to evaluate.
 2. Run the code cell. Choose the private CSV when asked. The notebook screens the messages and rebuilds and verifies the archived KenLM model. It excludes blank rows, short rows, rows containing Latin letters or recognizable contact details, normalized duplicates, and exact overlaps with known corpora and earlier benchmarks. Blank observed-mode fields are accepted. Exact matching cannot establish authorship or rule out similar paraphrases.
 3. Download `written-message-metrics.json` and `written-message-paired-counts.json`. The metrics record model and input fingerprints, environment, exclusions, and results. Paired counts use numeric message keys and contain no prompts, writer codes, or message text.
 
