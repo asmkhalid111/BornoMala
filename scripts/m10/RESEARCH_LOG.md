@@ -91,7 +91,7 @@ Use the [Windows trial protocol](WINDOWS_TYPING_TRIAL.md) for the model export a
 
 The [everyday Bangla pilot](EVERYDAY_BANGLA_PILOT.md#hosted-colab-result) completed on Colab CPU at `ba26ff4`. On 40 AI-authored messages and 286 targets, news plus informal reached **6.29%** top-three accuracy (18 hits) versus **4.90%** (14 hits) for news only. The archived model fingerprints and frozen benchmark hash matched, and the per-message counts reproduced the totals. All four net additional hits occurred among targets in both vocabularies. The exported sample contained recurring generic suggestions. The formal naturalness review and independently authored test are pending.
 
-The [suggestion suppression experiment](EVERYDAY_ABSTENTION.md) is prepared. It uses the same archived model pair and benchmark to compare four fixed display rules. Hosted Colab results are pending.
+The [suggestion suppression experiment](EVERYDAY_ABSTENTION.md#hosted-colab-result) completed on Colab CPU at `6801ba2`. On the same 286 targets, the observed-context rule for the informal model hid 57 exact-reference misses and kept all 18 hits. The known-last-word rule hid 55 misses and kept the same 18 hits. Requiring full context lost 15 hits. Model fingerprints, benchmark hash, and per-message totals were checked. Independent messages and typing measurements are pending.
 
 ## What remains for the paper
 
