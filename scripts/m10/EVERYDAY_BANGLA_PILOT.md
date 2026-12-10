@@ -1,6 +1,6 @@
 # M10 everyday Bangla pilot
 
-**Status** Prepared for a hosted Colab CPU run.
+**Status** Hosted Colab run completed. Model fingerprints, benchmark hash, and paired counts were checked against the archived evidence.
 
 ## What this run measures
 
@@ -23,3 +23,25 @@ Download the three output files from the folder printed in Colab.
 | `everyday-suggestion-review.json` | The development example and ten generated evaluation examples for manual review |
 
 Record the run in the [research log](RESEARCH_LOG.md) after checking the outputs. This stage measures prediction from text. Windows keystroke savings and latency require the separate [typing trial](WINDOWS_TYPING_TRIAL.md).
+
+## Hosted Colab result
+
+The owner supplied the three output files on 2026-12-10 (Asia/Dhaka). The notebook ran at revision `ba26ff456bb0093efd89c18d4731e09bff744f7b` on Colab CPU with Python 3.13.18 and Ubuntu 24.04. Setup took 118.24 seconds. The comparison script took 22.717 seconds. Both training-text and ARPA fingerprints, token counts, and vocabulary sizes match the archived dialogue experiment. The everyday benchmark hash matches the fixture at the recorded revision.
+
+| Measure | News only | News + informal |
+|---|---:|---:|
+| Top-three matches | 14 / 286 (4.90%) | 18 / 286 (6.29%) |
+| Top-three matches on targets in both vocabularies | 14 / 217 (6.45%) | 18 / 217 (8.29%) |
+| Reference word missing from the vocabulary | 64 / 286 (22.38%) | 63 / 286 (22.03%) |
+
+The informal model gained four top-three matches, or 1.40 percentage points. It led in four messages, the news model led in one, and 35 tied. All four net extra hits came from targets in both vocabularies. That puts ranking ahead of vocabulary expansion as a question to test on this example set, although missing vocabulary still affected about 22% of targets for each model.
+
+Both models matched the reference on one of the ten exported review positions. Both put `না` first after `আজ আর বের হতে পারব`. The models often offered generic continuations such as `ও` and `করে`, and neither returned the reference `একটা` on the development example. These examples illustrate particular failures. A formal naturalness review remains pending.
+
+The small AI-authored pilot provides a diagnostic comparison. Repeat any promising change on independently authored conversational text. For the next comparison, report the fraction of contexts where suggestions are shown together with the hit rate among shown contexts and the number of correct suggestions lost when suppressing weak predictions.
+
+| Colab output | SHA-256 |
+|---|---|
+| [everyday-metrics.json](evidence/everyday-metrics.json) | `25f1570f057bc5f257bd261e2fbbaca10582b9559b8befa31b3378c073863028` |
+| [everyday-paired-counts.json](evidence/everyday-paired-counts.json) | `bc8e0dd7107bffba2a336790094d3f44f557661d85e180dd13ec290d2cdad08a` |
+| [everyday-suggestion-review.json](evidence/everyday-suggestion-review.json) | `d271f1f2939c348eff4b24c9f4f069d59a49351db40ea94586e4856e215fed74` |

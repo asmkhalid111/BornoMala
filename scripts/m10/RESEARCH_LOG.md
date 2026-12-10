@@ -89,7 +89,7 @@ When work resumes, freeze separate development and evaluation examples of everyd
 
 Use the [Windows trial protocol](WINDOWS_TYPING_TRIAL.md) for the model export and typing study. After reviewing corpus terms, verify the exported model's ranked outputs against the evaluator, then measure keystrokes, completion time, and latency in the sandbox. Compare context-aware ranking and personalization in later experiments against these baselines.
 
-The [everyday Bangla pilot](EVERYDAY_BANGLA_PILOT.md) freezes eight development messages and 40 evaluation messages (286 targets). The cases are original, AI-authored examples based on the Bangla prompts. The notebook and benchmark checks are ready. Hosted Colab scoring and the naturalness review are pending.
+The [everyday Bangla pilot](EVERYDAY_BANGLA_PILOT.md#hosted-colab-result) completed on Colab CPU at `ba26ff4`. On 40 AI-authored messages and 286 targets, news plus informal reached **6.29%** top-three accuracy (18 hits) versus **4.90%** (14 hits) for news only. The archived model fingerprints and frozen benchmark hash matched, and the per-message counts reproduced the totals. All four net additional hits occurred among targets in both vocabularies. The exported sample contained recurring generic suggestions. The formal naturalness review and independently authored test are pending.
 
 ## What remains for the paper
 

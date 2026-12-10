@@ -1,0 +1,191 @@
+{
+  "development_example": {
+    "id": "dev-1",
+    "prefix": "\u0986\u09ae\u09bf \u0986\u099c \u098f\u0996\u09a8 \u09a4\u09cb\u09ae\u09be\u0995\u09c7",
+    "reference_next_word": "\u098f\u0995\u099f\u09be",
+    "suggestions": {
+      "news_only": [
+        "\u09aa\u09bf\u09b7\u09bf\u09af\u09bc\u09c7",
+        "\u09ae\u09be\u09b0\u09ac\u09c7",
+        "\u0993"
+      ],
+      "news_plus_informal": [
+        "\u09ac\u09b2\u09a4\u09c7",
+        "\u09aa\u09bf\u09b7\u09bf\u09af\u09bc\u09c7",
+        "\u09ae\u09be\u09b0\u09ac\u09c7"
+      ]
+    }
+  },
+  "evaluation_sample": [
+    {
+      "id": "eval-01",
+      "prefix": "\u0986\u09ae\u09bf \u098f\u0995\u099f\u09c1 \u09a6\u09c7\u09b0\u09bf \u0995\u09b0\u09c7",
+      "reference_next_word": "\u0986\u09b8\u09ac",
+      "suggestions": {
+        "news_only": [
+          "\u09ac\u09b2\u09c7\u09a8",
+          "\u09a4\u09be\u09a6\u09c7\u09b0",
+          "\u09a4\u09bf\u09a8\u09bf"
+        ],
+        "news_plus_informal": [
+          "\u09a8\u09be",
+          "\u09a4\u09bf\u09a8\u09bf",
+          "\u09a4\u09be\u09a6\u09c7\u09b0"
+        ]
+      }
+    },
+    {
+      "id": "eval-05",
+      "prefix": "\u0986\u09ae\u09be\u09b0 \u0985\u0982\u09b6\u099f\u09be \u09b6\u09c7\u09b7 \u098f\u09ac\u09be\u09b0",
+      "reference_next_word": "\u09aa\u09b0\u09c7\u09b0",
+      "suggestions": {
+        "news_only": [
+          "\u098f\u0987",
+          "\u09b8\u09c7\u0987",
+          "\u0993"
+        ],
+        "news_plus_informal": [
+          "\u09b8\u09c7\u0987",
+          "\u098f\u0987",
+          "\u0995\u09b0\u09cb\u09a8\u09be"
+        ]
+      }
+    },
+    {
+      "id": "eval-09",
+      "prefix": "\u09a4\u09c1\u0987 \u09af\u09c7 \u099b\u09ac\u09bf\u099f\u09be",
+      "reference_next_word": "\u09a4\u09c1\u09b2\u09b2\u09bf",
+      "suggestions": {
+        "news_only": [
+          "\u0995\u09b0\u09a4\u09c7",
+          "\u0993",
+          "\u0995\u09b0\u09c7"
+        ],
+        "news_plus_informal": [
+          "\u0995\u09b0\u09a4\u09c7",
+          "\u0993",
+          "\u098f"
+        ]
+      }
+    },
+    {
+      "id": "eval-13",
+      "prefix": "\u0986\u099c\u0995\u09c7\u09b0 \u0986\u09b2\u09cb\u099a\u09a8\u09be\u099f\u09be \u09b8\u09a8\u09cd\u09a7\u09cd\u09af\u09be\u09b0",
+      "reference_next_word": "\u09aa\u09b0\u09c7",
+      "suggestions": {
+        "news_only": [
+          "\u0986\u0997\u09c7",
+          "\u0993",
+          "\u0995\u09b0\u09c7"
+        ],
+        "news_plus_informal": [
+          "\u0986\u0997\u09c7",
+          "\u0993",
+          "\u098f"
+        ]
+      }
+    },
+    {
+      "id": "eval-17",
+      "prefix": "\u0986\u099c \u09b8\u09cd\u09af\u09be\u09b0 \u09b6\u09c7\u09b7\u09c7\u09b0 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8\u099f\u09be",
+      "reference_next_word": "\u09ac\u09be\u09a1\u09bc\u09bf\u09a4\u09c7",
+      "suggestions": {
+        "news_only": [
+          "\u0993",
+          "\u0995\u09b0\u09c7",
+          "\u09a5\u09c7\u0995\u09c7"
+        ],
+        "news_plus_informal": [
+          "\u0993",
+          "\u098f",
+          "\u0995\u09b0\u09c7"
+        ]
+      }
+    },
+    {
+      "id": "eval-21",
+      "prefix": "\u0986\u099c \u0986\u09b0 \u09ac\u09c7\u09b0 \u09b9\u09a4\u09c7 \u09aa\u09be\u09b0\u09ac",
+      "reference_next_word": "\u09a8\u09be",
+      "suggestions": {
+        "news_only": [
+          "\u09a8\u09be",
+          "\u0993",
+          "\u0995\u09b0\u09c7"
+        ],
+        "news_plus_informal": [
+          "\u09a8\u09be",
+          "\u09b8\u09bf\u0993\u09b8\u09bf",
+          "\u0993"
+        ]
+      }
+    },
+    {
+      "id": "eval-25",
+      "prefix": "\u099c\u09ae\u09be \u09a6\u09c7\u0993\u09af\u09bc\u09be\u09b0 \u0986\u0997\u09c7 \u09b9\u09bf\u09b8\u09be\u09ac\u099f\u09be",
+      "reference_next_word": "\u09a6\u09c7\u0996\u09c7",
+      "suggestions": {
+        "news_only": [
+          "\u0993",
+          "\u0995\u09b0\u09c7",
+          "\u09a5\u09c7\u0995\u09c7"
+        ],
+        "news_plus_informal": [
+          "\u0993",
+          "\u098f",
+          "\u0995\u09b0\u09c7"
+        ]
+      }
+    },
+    {
+      "id": "eval-29",
+      "prefix": "\u09a4\u09cb\u09ae\u09be\u09b0 \u09aa\u09be\u09a0\u09be\u09a8\u09cb \u09a8\u09a5\u09bf\u099f\u09be \u0996\u09c1\u09b2\u099b\u09c7",
+      "reference_next_word": "\u09a8\u09be",
+      "suggestions": {
+        "news_only": [
+          "\u0993",
+          "\u0995\u09b0\u09c7",
+          "\u09a5\u09c7\u0995\u09c7"
+        ],
+        "news_plus_informal": [
+          "\u0993",
+          "\u098f",
+          "\u0995\u09b0\u09c7"
+        ]
+      }
+    },
+    {
+      "id": "eval-33",
+      "prefix": "\u0995\u09be\u09b2 \u09a6\u09c1\u09aa\u09c1\u09b0\u09c7 \u09ac\u09b8\u09b2\u09c7",
+      "reference_next_word": "\u09a4\u09cb\u09ae\u09be\u09b0",
+      "suggestions": {
+        "news_only": [
+          "\u0993",
+          "\u0995\u09b0\u09c7",
+          "\u09a5\u09c7\u0995\u09c7"
+        ],
+        "news_plus_informal": [
+          "\u0993",
+          "\u098f",
+          "\u0995\u09b0\u09c7"
+        ]
+      }
+    },
+    {
+      "id": "eval-37",
+      "prefix": "\u0997\u09a4 \u0995\u09cd\u09b2\u09be\u09b8\u09c7\u09b0 \u09a8\u09cb\u099f\u099f\u09be \u0986\u099c",
+      "reference_next_word": "\u09b0\u09be\u09a4\u09c7\u09b0",
+      "suggestions": {
+        "news_only": [
+          "\u09b8\u09cb\u09ae\u09ac\u09be\u09b0",
+          "\u09ac\u09c1\u09a7\u09ac\u09be\u09b0",
+          "\u09b6\u09a8\u09bf\u09ac\u09be\u09b0"
+        ],
+        "news_plus_informal": [
+          "\u09b6\u09a8\u09bf\u09ac\u09be\u09b0",
+          "\u09a5\u09c7\u0995\u09c7",
+          "\u09b8\u0995\u09be\u09b2"
+        ]
+      }
+    }
+  ]
+}
