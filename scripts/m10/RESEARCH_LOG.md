@@ -95,6 +95,8 @@ The [suggestion suppression experiment](EVERYDAY_ABSTENTION.md#hosted-colab-resu
 
 The [human-written review experiment](REVIEW_ABSTENTION.md#hosted-colab-result) completed on Colab CPU at `32fdcbd`. It reproduced all archived always-show counts across 5,762 reviews and 57,217 positions. The observed-context rule hid 8,756 misses and 195 hits. The vocabulary rule hid 8,494 misses and 195 hits. Both retained 5,239 exact matches. Independently written personal messages, naturalness judgments, and typing measurements remain pending.
 
+The [independently written message pilot](WRITTEN_MESSAGE_ABSTENTION.md) is prepared for Colab CPU. It compares the same three rules on held-out messages and exports numeric evidence. Syntax and controlled CSV checks passed. No hosted run or message results are recorded yet.
+
 ## What remains for the paper
 
 | Evidence | Present status |

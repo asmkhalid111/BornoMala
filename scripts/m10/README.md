@@ -8,6 +8,8 @@ The [everyday Bangla pilot](EVERYDAY_BANGLA_PILOT.md) records the two-model base
 
 The [human-written review experiment](REVIEW_ABSTENTION.md) tests those display rules on the frozen customer-review benchmark.
 
+The [independently written message pilot](WRITTEN_MESSAGE_ABSTENTION.md) explains how to test those rules on privately written everyday Bangla messages.
+
 ## CPU baseline smoke test
 
 This smoke test verifies the GitHub-to-Colab handoff and deterministic metrics. The committed fixture contains original examples with fixed train and test splits. Its scores describe the fixture alone.
