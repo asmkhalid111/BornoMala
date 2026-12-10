@@ -93,7 +93,7 @@ The [everyday Bangla pilot](EVERYDAY_BANGLA_PILOT.md#hosted-colab-result) comple
 
 The [suggestion suppression experiment](EVERYDAY_ABSTENTION.md#hosted-colab-result) completed on Colab CPU at `6801ba2`. On the same 286 targets, the observed-context rule for the informal model hid 57 exact-reference misses and kept all 18 hits. The known-last-word rule hid 55 misses and kept the same 18 hits. Requiring full context lost 15 hits. Model fingerprints, benchmark hash, and per-message totals were checked. Independent messages and typing measurements are pending.
 
-The [human-written review experiment](REVIEW_ABSTENTION.md) is prepared. It compares three fixed display rules on the existing frozen EComReviews-BD subset while independently written personal messages are pending. Hosted scoring is pending.
+The [human-written review experiment](REVIEW_ABSTENTION.md#hosted-colab-result) completed on Colab CPU at `32fdcbd`. It reproduced all archived always-show counts across 5,762 reviews and 57,217 positions. The observed-context rule hid 8,756 misses and 195 hits. The vocabulary rule hid 8,494 misses and 195 hits. Both retained 5,239 exact matches. Independently written personal messages, naturalness judgments, and typing measurements remain pending.
 
 ## What remains for the paper
 

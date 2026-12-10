@@ -1,0 +1,115 @@
+{
+  "banglatlit_sha256": {
+    "BanglaTLiT_test.csv": "2f6138698a2b2955e9eebbf390d98c91e20b5ad10d20c5c85edb8fbf3aa2f515",
+    "BanglaTLiT_val.csv": "0aa8895b2e3ad7cae8609e7b5f1f997e43ee4fe2768fcbc6d1840f1a956fb581",
+    "BanglaTLit_train.csv": "b0c8b7bff33b6cb5edb20902b933a6d8a980173370cf2ac05b283ad3ae8f23da"
+  },
+  "baseline_run_commit": "bc1e878b26642412d7928fc0d79510c03a1ae666",
+  "benchmark_sha256": "fddb01bc55b663b018a4d2a7a2f42c57692942d08537ab43e9fd591f401af886",
+  "elapsed_seconds": 28.68,
+  "evaluation_reviews": 5762,
+  "evaluation_targets": 57217,
+  "excluded_exact_dialogue_overlaps": {
+    "banglatlit": 4,
+    "news": 0
+  },
+  "git_commit": "32fdcbdc9d850c2198138e93893726c7f0640c2f",
+  "informal_tokens": 24000,
+  "kenlm_revision": "4cb443e60b7bf2c0ddf3c745378f76cb59e254e5",
+  "kenlm_training_arguments": [
+    "-o",
+    "3",
+    "-S",
+    "256M",
+    "--discount_fallback"
+  ],
+  "leipzig_manifest": {
+    "archive_sha256": "7624300acee975a4344510bdacb000dd63c6709aa76ef3e922805c031bc22b49",
+    "authored_sha256": "a722cf3d0bf370ad450771e91a2206455374c7e597bb1937fa56dc39ee5d4c86",
+    "splits": {
+      "everyday": {
+        "sentences": 12,
+        "sha256": "11e97f575c99d8a6422810ce562cbf773f3260b35da885f2c4fca83a254597ed"
+      },
+      "mixed": {
+        "sentences": 12,
+        "sha256": "58520846b891dc2b19674ef3e4d45deac5abaa3dfa8f1ff50f7d0e2efe0e086f"
+      },
+      "news": {
+        "sentences": 48,
+        "sha256": "8395ea53834f7990539a8fba787fd52aaf823881d312aa54ded971c31b391dba"
+      },
+      "train": {
+        "sentences": 6000,
+        "sha256": "b263795ed8ae8bfbf6abed5509eab496b867b35bc9bd6f15b8c7194cb5821c29"
+      }
+    }
+  },
+  "model_source_commit": "1817ae04a6b8e9fdf1835d024611c6e03c65ad82",
+  "policies": {
+    "news_plus_informal": {
+      "always": {
+        "coverage": 1.0,
+        "hidden_hits": 0,
+        "hidden_misses": 0,
+        "hit_rate_all_targets": 0.09497177412307531,
+        "hit_rate_when_shown": 0.09497177412307531,
+        "hits": 5434,
+        "shown": 57217
+      },
+      "known_last_word": {
+        "coverage": 0.8481395389482147,
+        "hidden_hits": 195,
+        "hidden_misses": 8494,
+        "hit_rate_all_targets": 0.09156369610430466,
+        "hit_rate_when_shown": 0.10795829212001319,
+        "hits": 5239,
+        "shown": 48528
+      },
+      "observed_context": {
+        "coverage": 0.8435604802768408,
+        "hidden_hits": 195,
+        "hidden_misses": 8756,
+        "hit_rate_all_targets": 0.09156369610430466,
+        "hit_rate_when_shown": 0.10854431691045456,
+        "hits": 5239,
+        "shown": 48266
+      }
+    }
+  },
+  "review_audit_commit": "aad6bb94a7da9cb63b53f3a45f84bb9ce1057df6",
+  "review_benchmark_sha256": "9a8223fac9fc774737b3f43de76387814c90d9955cc3f269db55ea02156b9150",
+  "runtime": {
+    "cpu_count": 2,
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "deb_packages": [
+      "cmake\t3.28.3-1build7",
+      "g++\t4:13.2.0-7ubuntu1",
+      "libboost-program-options-dev:amd64\t1.83.0.1ubuntu2",
+      "libboost-system-dev:amd64\t1.83.0.1ubuntu2",
+      "libboost-test-dev:amd64\t1.83.0.1ubuntu2",
+      "libboost-thread-dev:amd64\t1.83.0.1ubuntu2",
+      "libbz2-dev:amd64\t1.0.8-5.1ubuntu0.1",
+      "liblzma-dev:amd64\t5.6.1+really5.4.5-1ubuntu0.4",
+      "make\t4.3-4.1build2",
+      "zlib1g-dev:amd64\t1:1.3.dfsg-3.1ubuntu2.3"
+    ],
+    "host_os": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+    "openpyxl_version": "3.1.5",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "setup_seconds": 110.719
+  },
+  "shared_news_tokens": 48000,
+  "training": {
+    "news_plus_informal": {
+      "arpa_sha256": "48d5fa7bc73f1ad7dabda604abee4a90a461808f79954f9b54026d16b5a78824",
+      "train_and_load_seconds": 1.211,
+      "training_sha256": "31a8b6e08ab2ffbb31293284495564750d32a662b37657682e3e6863daa5e7db",
+      "training_tokens": 72000,
+      "training_turns": 6254,
+      "vocabulary_size": 15760
+    }
+  },
+  "workbook_sha256": "bee3aaf96580cdc5508d306fc99619ddbad96b9438d7dc051c3571bfa04988f0"
+}
