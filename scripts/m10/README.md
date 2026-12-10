@@ -4,7 +4,7 @@ The [M10 research log](RESEARCH_LOG.md) indexes every recorded Colab run, its pi
 
 Start with the [current checkpoint and resumption criteria](RESEARCH_LOG.md#m10-checkpoint-and-resumption). The [Windows typing protocol](WINDOWS_TYPING_TRIAL.md#sandbox-interaction-checkpoint) describes how to try the experimental suggestion row.
 
-For the next model comparison, use the [everyday Bangla pilot](EVERYDAY_BANGLA_PILOT.md).
+The [everyday Bangla pilot](EVERYDAY_BANGLA_PILOT.md) records the two-model baseline. The [suggestion suppression experiment](EVERYDAY_ABSTENTION.md) compares rules for showing only supported suggestions.
 
 ## CPU baseline smoke test
 

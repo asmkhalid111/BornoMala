@@ -51,6 +51,23 @@ def review_example(row, index, models):
             "reference_next_word": words[index], "suggestions": suggestions}
 
 
+def build_verified_pair(args):
+    messages = normalize_benchmark(json.loads(BENCHMARK.read_bytes()))
+    dialogues, news_diagnostic, probes, mixes, report = prepare_comparison(args)
+    blocked_rows = ({row["text"] for row in dialogues} | set(news_diagnostic)
+                    | set().union(*mixes.values(), *probes.values()))
+    check_overlap(messages, blocked_rows)
+    archived = json.loads((ROOT / "evidence/dialogue-comparison-metrics.json").read_bytes())
+    models = {}
+    for name, training in mixes.items():
+        print(f"Rebuilding and fingerprinting {name}.", flush=True)
+        models[name], built = train_model(args.lmplz, training, args.work, name)
+        verify_model(name, built, archived["training"][name])
+        report["training"][name] = built
+    report["model_source_commit"] = archived["git_commit"]
+    return messages, models, report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("dialogue-archive", "banglatlit", "leipzig", "lmplz", "work",
@@ -64,18 +81,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     started = perf_counter()
 
-    messages = normalize_benchmark(json.loads(BENCHMARK.read_bytes()))
-    dialogues, news_diagnostic, probes, mixes, report = prepare_comparison(args)
-    blocked_rows = ({row["text"] for row in dialogues} | set(news_diagnostic)
-                    | set().union(*mixes.values(), *probes.values()))
-    check_overlap(messages, blocked_rows)
-    archived = json.loads((ROOT / "evidence/dialogue-comparison-metrics.json").read_bytes())
-    models = {}
-    for name, training in mixes.items():
-        print(f"Rebuilding and fingerprinting {name}.", flush=True)
-        models[name], built = train_model(args.lmplz, training, args.work, name)
-        verify_model(name, built, archived["training"][name])
-        report["training"][name] = built
+    messages, models, report = build_verified_pair(args)
 
     evaluation = messages["evaluation"]
     counts = score(evaluation, models)
@@ -84,7 +90,6 @@ def main():
     if len(counts) != len(evaluation) or results["targets"] != expected_targets:
         raise ValueError("Scored evaluation coverage differs from the frozen messages.")
     report.update({"everyday_benchmark_sha256": digest(BENCHMARK),
-                   "model_source_commit": archived["git_commit"],
                    "development_messages": len(messages["development"]),
                    "evaluation_messages": len(evaluation),
                    "evaluation": results,
