@@ -6,6 +6,8 @@ Start with the [current checkpoint and resumption criteria](RESEARCH_LOG.md#m10-
 
 The [everyday Bangla pilot](EVERYDAY_BANGLA_PILOT.md) records the two-model baseline. The [suggestion suppression experiment](EVERYDAY_ABSTENTION.md) compares rules for showing only supported suggestions.
 
+The [human-written review experiment](REVIEW_ABSTENTION.md) tests those display rules on the frozen customer-review benchmark.
+
 ## CPU baseline smoke test
 
 This smoke test verifies the GitHub-to-Colab handoff and deterministic metrics. The committed fixture contains original examples with fixed train and test splits. Its scores describe the fixture alone.

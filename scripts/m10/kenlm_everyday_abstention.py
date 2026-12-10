@@ -22,30 +22,33 @@ def policy_decisions(model, history):
             observed_full_context)
 
 
-def score_policies(messages, models):
+def score_policies(messages, models, policies=POLICIES):
+    selected = [(policy, POLICIES.index(policy)) for policy in policies]
     counts = {}
     for row in messages:
         words = ["<s>", *row["text"].split()]
-        model_counts = {name: {policy: Counter(shown=0, hits=0) for policy in POLICIES}
+        model_counts = {name: {policy: Counter(shown=0, hits=0) for policy in policies}
                         for name in models}
         for index in range(2, len(words)):
             history = tuple(words[index - 2:index])
             for name, model in models.items():
                 hit = words[index] in model.predict(history)
-                for policy, show in zip(POLICIES, policy_decisions(model, history), strict=True):
+                decisions = policy_decisions(model, history)
+                for policy, decision_index in selected:
+                    show = decisions[decision_index]
                     model_counts[name][policy]["shown"] += show
                     model_counts[name][policy]["hits"] += show and hit
         counts[row["dialogue_id"]] = {"targets": len(words) - 2, "models": model_counts}
     return counts
 
 
-def summarize_policies(counts, models):
+def summarize_policies(counts, models, policies=POLICIES):
     targets = sum(row["targets"] for row in counts.values())
     results = {}
     for name in models:
         baseline_hits = sum(row["models"][name]["always"]["hits"] for row in counts.values())
         results[name] = {}
-        for policy in POLICIES:
+        for policy in policies:
             shown = sum(row["models"][name][policy]["shown"] for row in counts.values())
             hits = sum(row["models"][name][policy]["hits"] for row in counts.values())
             hidden_hits = baseline_hits - hits
