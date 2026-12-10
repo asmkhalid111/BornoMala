@@ -97,6 +97,8 @@ The [human-written review experiment](REVIEW_ABSTENTION.md#hosted-colab-result) 
 
 The [independently written message pilot](WRITTEN_MESSAGE_ABSTENTION.md) is prepared for Colab CPU. It compares the same three rules on held-out messages and exports numeric evidence. Syntax and controlled CSV checks passed. No hosted run or message results are recorded yet.
 
+An [AI-authored fixture](written_message_ai_fixture.csv) provides 20 Bangla chat replies for checking the Colab pipeline while independently written messages are pending. All 20 rows passed the input checks before corpus overlap screening. The hosted run is pending. Fixture results belong with pipeline checks and are excluded from the human-written benchmark.
+
 ## What remains for the paper
 
 | Evidence | Present status |

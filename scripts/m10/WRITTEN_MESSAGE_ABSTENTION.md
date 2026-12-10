@@ -2,6 +2,10 @@
 
 The [customer-review experiment](REVIEW_ABSTENTION.md#hosted-colab-result) found that both display rules hid many missed predictions and some correct predictions. This pilot tests whether the same trade-off holds for familiar chat situations. It uses the same verified news-plus-informal KenLM trigram with the same top-three ranking and display rules. The messages are held out of training.
 
+## Run with an AI-authored fixture
+
+For a quick check of the Colab pipeline, use the [AI-authored CSV fixture](written_message_ai_fixture.csv). It has one original Bangla reply for each of prompts A01–A10 and B01–B10. The `source` column records its provenance, and `W900` is a placeholder code for the fixture. The input SHA-256 is `c6bb8a62da496ff7932c8b1e0522f84d6faa799afb9740db689f2297175075e6`. Use its scores only as a pipeline check. The independent human-written pilot uses the private CSV below.
+
 ## Prepare the private CSV
 
 1. Open [the Bangla writing prompts](BENCHMARK_WRITING_PROMPTS.md) and the [blank CSV template](written_message_template.csv).
